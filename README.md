@@ -40,5 +40,4 @@ gh api -X POST repos/<owner>/<repo>/pages -f 'source[branch]=main' -f 'source[pa
 
 ## 확인 필요
 
-- 푸터·메일 안내의 **학내 문의처**가 비어 있다. 담당 부서·연락처를 채울 것.
 - "개인 결제 없음"은 기관 계약 전제. 계약 조건과 다르면 해당 문구(헤더 칩, FAQ 2번)를 수정할 것.
