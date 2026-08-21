@@ -14,7 +14,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129517;</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
   --ground:#F4F7FB; --surface:#FFFFFF; --surface-2:#EDF2F9;
@@ -48,60 +49,60 @@
 *{box-sizing:border-box}
 body{
   margin:0; background:var(--ground); color:var(--ink);
-  font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
   font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,h4{font-family:"Gothic A1","Noto Sans KR",sans-serif; text-wrap:balance; margin:0}
+h1,h2,h3,h4{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif; text-wrap:balance; margin:0}
 a{color:var(--accent); text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent-2); outline-offset:3px; border-radius:4px}
 img{max-width:100%; display:block}
 
 /* ---------- shell ---------- */
-.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+.wrap{max-width:1300px; margin:0 auto; padding:0 24px}
 .masthead{border-bottom:1px solid var(--line); background:var(--surface)}
 .masthead .wrap{display:flex; flex-direction:column; gap:20px; padding-top:44px; padding-bottom:36px}
-.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.14em;
+.eyebrow{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace; font-size:12px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--accent); font-weight:600}
 h1{font-size:clamp(30px,4.4vw,46px); font-weight:800; letter-spacing:-.02em; line-height:1.2}
-.lede{max-width:60ch; color:var(--ink-2); font-size:17px; margin:0}
+.lede{max-width:64ch; color:var(--ink-2); font-size:17px; margin:0}
 .meta{display:flex; flex-wrap:wrap; gap:8px 10px; margin-top:4px}
 .chip{display:inline-flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line);
   border-radius:999px; padding:5px 12px; font-size:13px; color:var(--ink-2)}
 .chip b{font-weight:700; color:var(--ink)}
 
 .layout{display:grid; grid-template-columns:1fr; gap:40px; padding:40px 0 72px}
-@media (min-width:1024px){ .layout{grid-template-columns:216px minmax(0,1fr); gap:56px} }
+@media (min-width:1024px){ .layout{grid-template-columns:230px minmax(0,1fr); gap:60px} }
 
 nav.toc{position:sticky; top:24px; align-self:start; font-size:14px; display:none}
 @media (min-width:1024px){ nav.toc{display:block} }
-nav.toc p{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+nav.toc p{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
   color:var(--muted); margin:0 0 12px}
 nav.toc ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; counter-reset:t}
 nav.toc a{display:block; padding:5px 0 5px 26px; position:relative; color:var(--ink-2); text-decoration:none;
   border-left:2px solid var(--line-soft); line-height:1.45}
 nav.toc li{counter-increment:t}
 nav.toc a::before{content:counter(t,decimal-leading-zero); position:absolute; left:10px; top:5px;
-  font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted)}
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px; color:var(--muted)}
 nav.toc a:hover{color:var(--accent); border-left-color:var(--accent)}
 
 main{min-width:0; display:flex; flex-direction:column; gap:44px}
 section{scroll-margin-top:20px}
 .sec-head{display:flex; flex-direction:column; gap:6px; margin-bottom:18px;
   padding-bottom:12px; border-bottom:1px solid var(--line)}
-.sec-num{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.12em; color:var(--accent); font-weight:600}
+.sec-num{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.12em; color:var(--accent); font-weight:600}
 h2{font-size:clamp(22px,2.6vw,28px); font-weight:800; letter-spacing:-.015em}
 h3{font-size:18px; font-weight:700; margin:26px 0 8px}
-p{margin:0 0 14px; max-width:68ch}
-ul,ol{margin:0 0 14px; padding-left:22px; max-width:68ch}
+p{margin:0 0 14px; max-width:78ch}
+ul,ol{margin:0 0 14px; padding-left:22px; max-width:78ch}
 li{margin:5px 0}
 li::marker{color:var(--muted)}
 strong{font-weight:700}
-code{font-family:"IBM Plex Mono",monospace; font-size:.9em; background:var(--surface-2);
+code{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.9em; background:var(--surface-2);
   border:1px solid var(--line-soft); border-radius:5px; padding:1px 6px}
 
 /* ---------- blocks ---------- */
 .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px; box-shadow:var(--shadow)}
-.grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+.grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
 .tool{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px}
 .tool h4{font-size:15px; font-weight:700; margin-bottom:4px}
 .tool p{font-size:14px; color:var(--muted); margin:0; max-width:none}
@@ -111,33 +112,34 @@ ol.steps>li{counter-increment:s; position:relative; padding:14px 18px 14px 56px;
   background:var(--surface); border:1px solid var(--line); border-radius:10px; margin:0}
 ol.steps>li::before{content:counter(s); position:absolute; left:16px; top:14px; width:26px; height:26px;
   display:grid; place-items:center; border-radius:50%; background:var(--accent-soft); color:var(--accent);
-  font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600}
-ol.steps>li>b{display:block; font-family:"Gothic A1",sans-serif; font-size:16px}
-ol.steps p{margin:2px 0 0; font-size:14.5px; color:var(--ink-2)}
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:13px; font-weight:600}
+ol.steps>li>b{display:block; font-family:"Pretendard Variable",Pretendard,sans-serif; font-size:16px}
+ol.steps p{margin:2px 0 0; font-size:14.5px; color:var(--ink-2); max-width:none}
 
 figure{margin:18px 0 22px; display:flex; flex-direction:column; gap:8px}
 figure img{border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); background:var(--surface)}
 figcaption{font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:baseline}
-figcaption span{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em;
+figcaption span{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.1em;
   text-transform:uppercase; color:var(--accent); flex:none}
 
 .note{border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 10px 10px 0;
   padding:14px 18px; margin:16px 0}
 .note.warn{border-left-color:var(--warn-line); background:var(--warn-soft)}
+.note p{max-width:none}
 .note p:last-child{margin-bottom:0}
 .note b{color:var(--ink)}
 
 .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface); margin:14px 0 18px}
 table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:520px}
 th,td{text-align:left; padding:11px 16px; border-bottom:1px solid var(--line-soft); vertical-align:top}
-th{font-family:"Gothic A1",sans-serif; font-weight:700; font-size:13px; color:var(--muted);
+th{font-family:"Pretendard Variable",Pretendard,sans-serif; font-weight:700; font-size:13px; color:var(--muted);
   letter-spacing:.02em; background:var(--surface-2); border-bottom:1px solid var(--line)}
 tr:last-child td{border-bottom:none}
 td b{font-weight:700}
 
 .prompt{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent-2);
   border-radius:0 10px 10px 0; padding:12px 16px; margin:10px 0; font-size:15px; color:var(--ink-2)}
-.prompt em{display:block; font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:11px;
+.prompt em{display:block; font-style:normal; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11px;
   letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
 
 .faq{border-top:1px solid var(--line-soft); padding:14px 0}
@@ -159,7 +161,7 @@ footer p{font-size:14px; color:var(--muted); margin:0; max-width:none}
     <p class="lede">초대 메일을 받지 못하셨어도 괜찮습니다. 기관 메일 주소만 있으면 오늘 바로 쓰실 수 있습니다.
       가입에서 문서 번역·회의록·발표자료까지, 실제 화면을 그대로 따라가며 정리했습니다.</p>
     <div class="meta">
-      <span class="chip">접속 <b>gov.wrks.ai/ko</b></span>
+      <span class="chip">접속 <b><a href="https://gov.wrks.ai/ko">gov.wrks.ai/ko</a></b></span>
       <span class="chip">계정 <b>@knue.ac.kr 메일</b></span>
       <span class="chip">비용 <b>개인 결제 없음</b></span>
       <span class="chip">기준 <b>웍스AI v3.0 · 2026-08-21 화면</b></span>
@@ -190,7 +192,7 @@ footer p{font-size:14px; color:var(--muted); margin:0; max-width:none}
     <p>초대 메일과 상관없이 누구나 가입할 수 있습니다. 다만 개인 메일이 아닌 <b>@knue.ac.kr 기관 메일</b>로 가입해야
       우리 대학 계정에 연결되니 이 점만 지켜 주세요.</p>
     <ol class="steps">
-      <li><b>gov.wrks.ai/ko 접속 후 오른쪽 위 ‘로그인’</b>
+      <li><b><a href="https://gov.wrks.ai/ko">gov.wrks.ai/ko</a> 접속 후 오른쪽 위 ‘로그인’</b>
         <p>주소창에 <code>gov.wrks.ai/ko</code>를 그대로 입력합니다. 기업용인 app.wrks.ai가 아니라 <b>공공·교육용 주소</b>입니다.</p></li>
       <li><b>‘공공/교육 사용자로 시작하기’ → ‘기관 이메일로 시작하기’</b>
         <p>창이 열리면 오른쪽 카드를 고르세요. 왼쪽 기업/개인 카드로 들어가면 대학 계정으로 이어지지 않습니다.</p></li>
@@ -421,7 +423,7 @@ footer p{font-size:14px; color:var(--muted); margin:0; max-width:none}
   <section id="faq">
     <div class="sec-head"><div class="sec-num">09</div><h2>자주 묻는 질문</h2></div>
     <div class="faq"><h4>초대 메일을 못 받았는데 쓸 수 있나요?</h4>
-      <p>네. gov.wrks.ai/ko에서 기관 메일로 직접 가입하시면 바로 쓰실 수 있습니다.</p></div>
+      <p>네. <a href="https://gov.wrks.ai/ko">gov.wrks.ai/ko</a>에서 기관 메일로 직접 가입하시면 바로 쓰실 수 있습니다.</p></div>
     <div class="faq"><h4>개인 비용이 드나요?</h4>
       <p>들지 않습니다. 대학 계약으로 제공되고, 화면에 뜨는 금액은 얼마나 썼는지 보여 주는 표시입니다.</p></div>
     <div class="faq"><h4>어떤 모델을 골라야 하나요?</h4>
@@ -431,7 +433,7 @@ footer p{font-size:14px; color:var(--muted); margin:0; max-width:none}
     <div class="faq"><h4>번역한 파일은 언제까지 받을 수 있나요?</h4>
       <p>번역 결과 탭에서 2주 동안 내려받습니다. 필요한 파일은 미리 저장해 두세요.</p></div>
     <div class="faq"><h4>app.wrks.ai로 들어가도 되나요?</h4>
-      <p>아닙니다. 우리 대학은 공공·교육용인 <b>gov.wrks.ai</b>를 씁니다. 즐겨찾기를 이 주소로 바꿔 두세요.</p></div>
+      <p>아닙니다. 우리 대학은 공공·교육용인 <b><a href="https://gov.wrks.ai/ko">gov.wrks.ai</a></b>를 씁니다. 즐겨찾기를 이 주소로 바꿔 두세요.</p></div>
     <div class="faq"><h4>더 자세한 사용법은 어디서 보나요?</h4>
       <p>화면 곳곳의 <b>이용 가이드</b> 링크와 공식 문서 <a href="https://docs.wrks.ai/user-guide/signup">docs.wrks.ai</a>에 기능별 설명이 있습니다.</p></div>
   </section>
