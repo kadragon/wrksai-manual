@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교원대 웍스AI 사용 안내</title>
+<meta name="description" content="한국교원대학교 교직원을 위한 웍스AI 사용 안내. 가입부터 문서 번역·회의록·슬라이드·웍스+ 도구까지 실제 화면으로 따라 하는 매뉴얼.">
+<meta name="theme-color" content="#17458F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141C" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="교원대 웍스AI 사용 안내">
+<meta property="og:description" content="가입부터 문서 번역·회의록·슬라이드까지, 실제 화면을 그대로 따라가는 교직원용 안내서.">
+<meta property="og:image" content="assets/home.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129517;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --ground:#F4F7FB; --surface:#FFFFFF; --surface-2:#EDF2F9;
+  --ink:#141B26; --ink-2:#2C3746; --muted:#5A6675;
+  --accent:#17458F; --accent-2:#2C6BD1; --accent-soft:#E6EEFA;
+  --warn:#8A5000; --warn-soft:#FBF0DF; --warn-line:#E7C489;
+  --ok:#146149; --ok-soft:#E2F2EC;
+  --line:#D9E1EC; --line-soft:#E8EDF4;
+  --shadow:0 1px 2px rgba(20,27,38,.06),0 8px 24px rgba(20,27,38,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E141C; --surface:#161F2A; --surface-2:#1D2836;
+    --ink:#E8EEF7; --ink-2:#CBD6E4; --muted:#94A2B4;
+    --accent:#8FB8F5; --accent-2:#A8C8F8; --accent-soft:#182739;
+    --warn:#E5AC63; --warn-soft:#2A2318; --warn-line:#5B4526;
+    --ok:#7FC9AD; --ok-soft:#152A24;
+    --line:#283445; --line-soft:#1F2A38;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.32);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E141C; --surface:#161F2A; --surface-2:#1D2836;
+  --ink:#E8EEF7; --ink-2:#CBD6E4; --muted:#94A2B4;
+  --accent:#8FB8F5; --accent-2:#A8C8F8; --accent-soft:#182739;
+  --warn:#E5AC63; --warn-soft:#2A2318; --warn-line:#5B4526;
+  --ok:#7FC9AD; --ok-soft:#152A24;
+  --line:#283445; --line-soft:#1F2A38;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Gothic A1","Noto Sans KR",sans-serif; text-wrap:balance; margin:0}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent-2); outline-offset:3px; border-radius:4px}
+img{max-width:100%; display:block}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+.masthead{border-bottom:1px solid var(--line); background:var(--surface)}
+.masthead .wrap{display:flex; flex-direction:column; gap:20px; padding-top:44px; padding-bottom:36px}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent); font-weight:600}
+h1{font-size:clamp(30px,4.4vw,46px); font-weight:800; letter-spacing:-.02em; line-height:1.2}
+.lede{max-width:60ch; color:var(--ink-2); font-size:17px; margin:0}
+.meta{display:flex; flex-wrap:wrap; gap:8px 10px; margin-top:4px}
+.chip{display:inline-flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line);
+  border-radius:999px; padding:5px 12px; font-size:13px; color:var(--ink-2)}
+.chip b{font-weight:700; color:var(--ink)}
+
+.layout{display:grid; grid-template-columns:1fr; gap:40px; padding:40px 0 72px}
+@media (min-width:1024px){ .layout{grid-template-columns:216px minmax(0,1fr); gap:56px} }
+
+nav.toc{position:sticky; top:24px; align-self:start; font-size:14px; display:none}
+@media (min-width:1024px){ nav.toc{display:block} }
+nav.toc p{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); margin:0 0 12px}
+nav.toc ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; counter-reset:t}
+nav.toc a{display:block; padding:5px 0 5px 26px; position:relative; color:var(--ink-2); text-decoration:none;
+  border-left:2px solid var(--line-soft); line-height:1.45}
+nav.toc li{counter-increment:t}
+nav.toc a::before{content:counter(t,decimal-leading-zero); position:absolute; left:10px; top:5px;
+  font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted)}
+nav.toc a:hover{color:var(--accent); border-left-color:var(--accent)}
+
+main{min-width:0; display:flex; flex-direction:column; gap:44px}
+section{scroll-margin-top:20px}
+.sec-head{display:flex; flex-direction:column; gap:6px; margin-bottom:18px;
+  padding-bottom:12px; border-bottom:1px solid var(--line)}
+.sec-num{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.12em; color:var(--accent); font-weight:600}
+h2{font-size:clamp(22px,2.6vw,28px); font-weight:800; letter-spacing:-.015em}
+h3{font-size:18px; font-weight:700; margin:26px 0 8px}
+p{margin:0 0 14px; max-width:68ch}
+ul,ol{margin:0 0 14px; padding-left:22px; max-width:68ch}
+li{margin:5px 0}
+li::marker{color:var(--muted)}
+strong{font-weight:700}
+code{font-family:"IBM Plex Mono",monospace; font-size:.9em; background:var(--surface-2);
+  border:1px solid var(--line-soft); border-radius:5px; padding:1px 6px}
+
+/* ---------- blocks ---------- */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px; box-shadow:var(--shadow)}
+.grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+.tool{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px}
+.tool h4{font-size:15px; font-weight:700; margin-bottom:4px}
+.tool p{font-size:14px; color:var(--muted); margin:0; max-width:none}
+
+ol.steps{list-style:none; padding:0; counter-reset:s; display:flex; flex-direction:column; gap:12px; max-width:none}
+ol.steps>li{counter-increment:s; position:relative; padding:14px 18px 14px 56px;
+  background:var(--surface); border:1px solid var(--line); border-radius:10px; margin:0}
+ol.steps>li::before{content:counter(s); position:absolute; left:16px; top:14px; width:26px; height:26px;
+  display:grid; place-items:center; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+  font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600}
+ol.steps>li>b{display:block; font-family:"Gothic A1",sans-serif; font-size:16px}
+ol.steps p{margin:2px 0 0; font-size:14.5px; color:var(--ink-2)}
+
+figure{margin:18px 0 22px; display:flex; flex-direction:column; gap:8px}
+figure img{border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); background:var(--surface)}
+figcaption{font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:baseline}
+figcaption span{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent); flex:none}
+
+.note{border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 10px 10px 0;
+  padding:14px 18px; margin:16px 0}
+.note.warn{border-left-color:var(--warn-line); background:var(--warn-soft)}
+.note p:last-child{margin-bottom:0}
+.note b{color:var(--ink)}
+
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface); margin:14px 0 18px}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:520px}
+th,td{text-align:left; padding:11px 16px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+th{font-family:"Gothic A1",sans-serif; font-weight:700; font-size:13px; color:var(--muted);
+  letter-spacing:.02em; background:var(--surface-2); border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td b{font-weight:700}
+
+.prompt{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent-2);
+  border-radius:0 10px 10px 0; padding:12px 16px; margin:10px 0; font-size:15px; color:var(--ink-2)}
+.prompt em{display:block; font-style:normal; font-family:"IBM Plex Mono",monospace; font-size:11px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:4px}
+
+.faq{border-top:1px solid var(--line-soft); padding:14px 0}
+.faq:first-of-type{border-top:none}
+.faq h4{font-size:16px; font-weight:700; margin-bottom:4px}
+.faq p{margin:0; color:var(--ink-2)}
+
+footer{border-top:1px solid var(--line); background:var(--surface); padding:28px 0 44px}
+footer .wrap{display:flex; flex-direction:column; gap:6px}
+footer p{font-size:14px; color:var(--muted); margin:0; max-width:none}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">한국교원대학교 교직원 안내</div>
+    <h1>웍스AI, 오늘부터 쓰는 법</h1>
+    <p class="lede">초대 메일을 받지 못하셨어도 괜찮습니다. 기관 메일 주소만 있으면 오늘 바로 쓰실 수 있습니다.
+      가입에서 문서 번역·회의록·발표자료까지, 실제 화면을 그대로 따라가며 정리했습니다.</p>
+    <div class="meta">
+      <span class="chip">접속 <b>gov.wrks.ai/ko</b></span>
+      <span class="chip">계정 <b>@knue.ac.kr 메일</b></span>
+      <span class="chip">비용 <b>개인 결제 없음</b></span>
+      <span class="chip">기준 <b>웍스AI v3.0 · 2026-08-21 화면</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="목차">
+    <p>목차</p>
+    <ol>
+      <li><a href="#join">가입하기</a></li>
+      <li><a href="#map">화면 한눈에 보기</a></li>
+      <li><a href="#chat">첫 대화 5분</a></li>
+      <li><a href="#tools">업무별 기능</a></li>
+      <li><a href="#prompts">바로 쓰는 예시</a></li>
+      <li><a href="#agent">나만의 에이전트</a></li>
+      <li><a href="#account">계정·사용량</a></li>
+      <li><a href="#rules">지켜주실 것</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+  <section id="join">
+    <div class="sec-head"><div class="sec-num">01</div><h2>가입하기 — 5분이면 끝납니다</h2></div>
+    <p>초대 메일과 상관없이 누구나 가입할 수 있습니다. 다만 개인 메일이 아닌 <b>@knue.ac.kr 기관 메일</b>로 가입해야
+      우리 대학 계정에 연결되니 이 점만 지켜 주세요.</p>
+    <ol class="steps">
+      <li><b>gov.wrks.ai/ko 접속 후 오른쪽 위 ‘로그인’</b>
+        <p>주소창에 <code>gov.wrks.ai/ko</code>를 그대로 입력합니다. 기업용인 app.wrks.ai가 아니라 <b>공공·교육용 주소</b>입니다.</p></li>
+      <li><b>‘공공/교육 사용자로 시작하기’ → ‘기관 이메일로 시작하기’</b>
+        <p>창이 열리면 오른쪽 카드를 고르세요. 왼쪽 기업/개인 카드로 들어가면 대학 계정으로 이어지지 않습니다.</p></li>
+      <li><b>기관 메일과 비밀번호를 넣고 약관에 동의</b>
+        <p>이 단계에서 이름·이메일·소속이 대학에서 웍스AI로 전달됩니다. 대화 내용은 대학에 넘어가지 않고, 얼마나 썼는지 통계만 집계됩니다.</p></li>
+      <li><b>인증 메일에서 ‘이메일 인증하기’ 클릭</b>
+        <p>메일함에 인증 메일이 옵니다. 버튼을 누르면 가입이 끝나고 한국교원대학교 계정에 자동으로 들어갑니다. 메일이 안 보이면 스팸함부터 확인해 보세요.</p></li>
+      <li><b>다시 접속하면 아래 화면이 열립니다</b>
+        <p>왼쪽 아래에 <code>웍스AI v.3.0</code>이 보이면 제대로 들어오신 겁니다. 이제부터는 로그인만 하면 됩니다.</p></li>
+    </ol>
+    <figure>
+      <img decoding="async" src="assets/login.png" alt="로그인 창에서 공공/교육 사용자로 시작하기와 기관 이메일로 시작하기 버튼이 보이는 화면">
+      <figcaption><span>화면 1</span>로그인 창 — 오른쪽 <b>‘공공/교육 사용자로 시작하기’</b>를 고른 뒤 아래 ‘기관 이메일로 시작하기’를 누릅니다.</figcaption>
+    </figure>
+    <div class="note">
+      <p><b>가입이 막힐 때</b> — 인증 메일이 오지 않으면 스팸함을 보고, 그래도 없으면 가입 화면에서 다시 보내기를 누르세요.
+        기업 계정으로 잘못 가입했더라도 기관 메일로 새로 가입하면 됩니다.</p>
+    </div>
+  </section>
+
+  <section id="map">
+    <div class="sec-head"><div class="sec-num">02</div><h2>화면 한눈에 보기</h2></div>
+    <p>기능은 모두 <b>맨 위 메뉴 한 줄</b>에 모여 있습니다. 아래 지도만 알아 두면 헤맬 일이 없습니다.</p>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/home.png" alt="웍스AI 첫 화면. 상단 메뉴, 가운데 입력창, 아래 에이전트 목록, 왼쪽 대화 목록">
+      <figcaption><span>화면 2</span>첫 화면 — 가운데 입력창에 물어보면 됩니다. 왼쪽은 지난 대화, 아래는 골라 쓰는 에이전트 목록입니다.</figcaption>
+    </figure>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th style="width:118px">메뉴</th><th>이럴 때 씁니다</th></tr></thead>
+        <tbody>
+          <tr><td><b>에이전트</b></td><td>기본 대화창. 묻고, 요약하고, 번역하고, 초안을 받습니다. 파일을 올려 내용을 물어봐도 됩니다.</td></tr>
+          <tr><td><b>워크플로우</b></td><td>손이 많이 가는 반복 업무를 여러 단계째 묶어 자동으로 돌립니다.</td></tr>
+          <tr><td><b>이미지</b></td><td>안내 포스터, 카드뉴스, 인포그래픽 같은 홍보용 그림을 만듭니다.</td></tr>
+          <tr><td><b>회의록</b></td><td>녹음 파일을 올리거나 그 자리에서 녹음해 발언자 구분·요약·할 일까지 정리합니다.</td></tr>
+          <tr><td><b>슬라이드</b></td><td>보고용 발표자료와 전단지·안내문 초안을 만듭니다.</td></tr>
+          <tr><td><b>문서 번역</b></td><td>PDF·워드·엑셀·PPT를 <b>서식 그대로</b> 번역합니다.</td></tr>
+          <tr><td><b>문서 작성 <i>Pro</i></b></td><td>한글(HWP) 양식을 올려 두면 그 양식대로 문서를 써 줍니다.</td></tr>
+          <tr><td><b>웍스+</b></td><td>기안서, 품의서, 문서 건강검진, AI 탐지처럼 한 가지 일만 하는 도구 모음입니다.</td></tr>
+          <tr><td><b>기타</b></td><td>텍스트 추출 — 스캔 이미지나 PDF에서 글자를 뽑아 정리합니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>메뉴 옆의 <b>N</b>은 새로 생긴 기능, <b><i>Pro</i></b>는 한 단계 깊은 기능이라는 뜻입니다.
+      이미지·회의록·슬라이드·문서 작성·웍스+는 <b>새 탭</b>에서 열립니다.</p>
+  </section>
+
+  <section id="chat">
+    <div class="sec-head"><div class="sec-num">03</div><h2>첫 대화 5분 — 이것만 알면 됩니다</h2></div>
+    <p>가운데 입력창에 평소 말하듯 적고 <kbd>Enter</kbd>를 누르면 그만입니다. 나머지는 필요할 때만 건드리세요.</p>
+    <ol class="steps">
+      <li><b>모델은 손대지 않아도 됩니다</b>
+        <p>왼쪽 위에서 <b>Auto</b>로 두면 질문에 맞는 모델이 알아서 붙습니다. 원하는 모델이 있다면 OpenAI·Google·xAI·LG AI·Upstage·Perplexity·웍스AI 중에서 직접 고르세요.</p></li>
+      <li><b>‘생각의 정도’로 속도와 정확도를 맞춥니다</b>
+        <p>가벼운 질문은 <b>즉시 답변(기본)</b>으로 충분합니다. 보고서를 검토하거나 숫자를 따질 때는 <b>꼼꼼하게</b>로 올리세요. 조금 느린 대신 답이 단단해집니다.</p></li>
+      <li><b>파일은 왼쪽 아래 ＋ 버튼으로 올립니다</b>
+        <p>PDF·워드·엑셀·이미지를 올린 다음 “이 문서 세 줄로 요약해줘”처럼 물어보면 됩니다.</p></li>
+      <li><b>결과는 내보내거나 링크로 넘깁니다</b>
+        <p>답변 화면 오른쪽 위 <b>내보내기</b>로 파일로 저장하고, <b>대화 공유</b>로 동료에게 링크를 보냅니다.</p></li>
+      <li><b>매번 하는 일은 ‘대화 예약’으로</b>
+        <p>첫 화면 아래 <b>대화 예약 추가</b>에 걸어 두면 정한 시각에 알아서 돌아갑니다. 월요일 아침 브리핑처럼 주기가 있는 일에 맞습니다.</p></li>
+    </ol>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/thinking-level.png" alt="생각의 정도 선택 메뉴. 즉시 답변, 빠르게, 균형, 꼼꼼하게, 매우 꼼꼼하게 다섯 단계">
+      <figcaption><span>화면 3</span>생각의 정도 — 다섯 단계. 아래로 갈수록 오래 생각하고 정확해집니다.</figcaption>
+    </figure>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/chat-example.png" alt="공지 메일 초안을 요청해 답변을 받은 대화 화면">
+      <figcaption><span>화면 4</span>실제 사용 예 — “공지 메일 초안을 5문장으로 정중하게” 한 줄이면 초안이 나옵니다.</figcaption>
+    </figure>
+    <div class="note">
+      <p><b>답이 마음에 안 들면</b> 새로 묻지 말고 이어서 고쳐 달라고 하세요.
+        “두 번째 문단은 더 짧게”, “학부모에게 보내는 말투로”, “표로 정리해줘” 한마디면 앞 내용을 기억한 채 다듬어 줍니다.</p>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="sec-head"><div class="sec-num">04</div><h2>업무별 기능 — 대학에서 바로 쓰는 것들</h2></div>
+
+    <h3>문서 번역 · 서식 그대로</h3>
+    <p>국제교류 협정문, 영문 안내문, 외국인 학생 자료에 씁니다. <b>디자인과 서식을 건드리지 않고</b> 번역하며,
+      창을 닫아도 작업은 계속됩니다. 끝난 파일은 <b>2주 동안</b> 내려받을 수 있습니다.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th style="width:150px">구분</th><th>자체 번역 엔진</th><th>DeepL 엔진</th></tr></thead>
+        <tbody>
+          <tr><td>언어</td><td>89개</td><td>32개</td></tr>
+          <tr><td>파일당 한도</td><td>10,000페이지 · 300MB</td><td>30MB · 100만 자</td></tr>
+          <tr><td>지원 형식</td><td colspan="2">PDF, DOCX, DOC, PPTX, PPT, XLSX, XLS</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/translation.png" alt="문서 번역 도구 화면. 번역 엔진 선택과 파일 업로드 영역">
+      <figcaption><span>화면 5</span>문서 번역 — 엔진을 고르고 파일을 올린 뒤 언어만 지정하면 끝입니다.</figcaption>
+    </figure>
+
+    <h3>회의록 · 녹음에서 결론까지</h3>
+    <p>부서 회의나 위원회 녹음을 올리거나 <b>바로 녹음</b>을 누르면, 누가 무슨 말을 했는지 나눈 전문과 요약,
+      이어서 <b>할 일(액션아이템)</b>까지 한 화면에 정리됩니다. 참석자 이름은 나중에 손으로 고칠 수 있습니다.</p>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/notes.png" alt="AI 회의록 화면. 전문, 요약, 참석자, 액션아이템이 정리된 예시">
+      <figcaption><span>화면 6</span>회의록 — 왼쪽은 전문, 오른쪽은 요약·참석자·할 일입니다.</figcaption>
+    </figure>
+
+    <h3>슬라이드 · 보고자료와 안내문</h3>
+    <p><b>설정 → 구성안 → 초안·다듬기</b> 세 걸음으로 진행됩니다. 제목과 주제를 적고 참고 자료(PDF·한글·워드·엑셀·PPT)나
+      링크를 넣으면 그 내용을 읽어 반영합니다. 장수·크기·언어에 더해 누구 앞에서 하는 발표인지까지 적을수록 결과가 정확해집니다.
+      발표자료뿐 아니라 <b>전단지·안내문·포스터</b>도 같은 자리에서 만듭니다.</p>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/slide.png" alt="웍스AI 슬라이드 설정 화면. 제목, 주제, 참고자료, 장수 입력란">
+      <figcaption><span>화면 7</span>슬라이드 — 왼쪽 예시 가운데 ‘학교’ 사례를 열어 보면 입력 요령이 금방 잡힙니다.</figcaption>
+    </figure>
+
+    <h3>이미지 · 홍보물과 교육자료</h3>
+    <p>스타일을 <b>인포그래픽 / 홍보물 / 발표자료 / 실사 / 교육자료</b> 중에서 고르고, 어떤 그림을 원하는지 문장으로 적으면 됩니다.
+      <b>템플릿</b> 탭의 ‘교육/안내’ 분류에는 설문 안내 포스터, 기관 로고, 배너 같은 실무형 예시가 들어 있어
+      처음이라면 템플릿에서 출발하는 편이 빠릅니다. 이미 있는 이미지를 고치려면 <b>레퍼런스 이미지</b> 칸에 올려 주세요.</p>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/image.png" alt="AI 이미지 생성 화면. 왼쪽 스타일과 프롬프트, 오른쪽 템플릿 목록">
+      <figcaption><span>화면 8</span>이미지 — 왼쪽에서 스타일·비율·장수를 정하고, 오른쪽 템플릿을 골라 시작합니다.</figcaption>
+    </figure>
+
+    <h3>문서 작성 Pro · 한글 양식 그대로</h3>
+    <p>사업계획서나 기안문처럼 <b>양식이 정해진 한글(HWP) 문서</b>에 쓰는 기능입니다. 양식을 한 번 올리고 기관 정보를 등록해 두면
+      다음부터는 내용만 갈아 끼우면 됩니다. 한 번에 한 단락씩 써 내려가고, 마음에 걸리는 단락은 그 자리에서 고치거나
+      전 상태로 되돌릴 수 있습니다. 위쪽에 <b>HWP 변환기</b>도 함께 있습니다.</p>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/docpro.png" alt="문서 작성 Pro 내 문서함 화면. 양식 올리기 버튼">
+      <figcaption><span>화면 9</span>문서 작성 Pro — 처음이라면 ‘양식 올리기’와 ‘기관 정보’ 등록부터 하세요.</figcaption>
+    </figure>
+
+    <h3>웍스+ · 목적 하나만 파는 도구들</h3>
+    <p>대화를 주고받을 것 없이 <b>클릭 한 번으로 끝나는</b> 도구 모음입니다. 대학 업무와 맞닿는 것들만 추렸습니다.</p>
+    <div class="grid">
+      <div class="tool"><h4>문서 건강검진</h4><p>맞춤법부터 사실관계까지 한 번에 훑습니다. 공문·보도자료를 내보내기 전에 돌려 보세요.</p></div>
+      <div class="tool"><h4>부적절 표현 탐지</h4><p>대외로 나가는 문서에서 오해를 살 만한 표현을 미리 걸러 줍니다.</p></div>
+      <div class="tool"><h4>기안서</h4><p>우리 양식만 있으면 그 틀 그대로 기안문을 만들어 줍니다.</p></div>
+      <div class="tool"><h4>품의서</h4><p>영수증을 찍어 올리면 항목을 알아서 정리해 줍니다.</p></div>
+      <div class="tool"><h4>계약서 검토</h4><p>계약서를 올리면 조항마다 걸리는 부분을 짚어 줍니다.</p></div>
+      <div class="tool"><h4>양식 분배 · 취합</h4><p>담당자별로 파일을 나누고, 흩어져 돌아온 파일을 하나로 모읍니다.</p></div>
+      <div class="tool"><h4>텍스트 추출</h4><p>스캔 이미지나 PDF의 글자를 뽑아 엑셀로 정리합니다.</p></div>
+      <div class="tool"><h4>AI 탐지</h4><p>받은 글이 AI로 쓴 것인지 가려 줍니다.</p></div>
+      <div class="tool"><h4>영상 리포터</h4><p>YouTube 주소나 영상 파일을 리포트로 바꿔 줍니다.</p></div>
+      <div class="tool"><h4>뉴스 모니터링</h4><p>키워드를 걸어 두면 브리핑을 만들고, 원하는 시각에 메일로 보내 줍니다.</p></div>
+    </div>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/works-plus.png" alt="웍스+ 첫 화면. 뉴스 모니터링, 도면 분석, AI 탐지 카드">
+      <figcaption><span>화면 10</span>웍스+ — 카드마다 있는 <b>미리보기</b>로 결과가 어떤 모양인지 먼저 볼 수 있습니다.</figcaption>
+    </figure>
+
+    <h3>워크플로우 · 손에 익은 다음에</h3>
+    <p>“메일에서 자료를 찾아 요약하고 표로 만들어 담당자에게 보내기”처럼 <b>여러 단계를 한 줄로 잇는</b> 기능입니다.
+      코드는 필요 없고 말로 만들 수 있지만, 에이전트 대화가 익숙해진 뒤에 손대시길 권합니다.
+      <b>새 워크플로우 → 템플릿에서 시작하기</b>로 검증된 예시를 골라 고쳐 쓰는 편이 제일 빠릅니다.</p>
+  </section>
+
+  <section id="prompts">
+    <div class="sec-head"><div class="sec-num">05</div><h2>바로 복사해 쓰는 예시</h2></div>
+    <p>요령은 하나입니다. <b>누구에게, 무엇을, 어떤 형식으로</b>를 한 문장에 담으세요.
+      아래 문장을 복사해 상황에 맞게 고쳐 쓰시면 됩니다.</p>
+    <div class="prompt"><em>공문·안내</em>붙여넣은 초안을 교직원 대상 안내문으로 다듬어줘. 존댓말, 5문장 이내, 핵심 일정은 굵게.</div>
+    <div class="prompt"><em>회의</em>이 회의록에서 우리 부서가 처리할 일만 담당자·기한과 함께 표로 뽑아줘.</div>
+    <div class="prompt"><em>규정 검토</em>첨부한 지침과 이 계획서를 비교해서 어긋나는 부분과 근거 조항을 알려줘.</div>
+    <div class="prompt"><em>데이터 정리</em>이 엑셀에서 학과별 인원을 집계하고, 전년 대비 증감이 큰 순서로 5개만 알려줘.</div>
+    <div class="prompt"><em>영문 대응</em>이 메일을 외국인 교원에게 보낼 영문으로 바꿔줘. 격식 있게, 250단어 이내.</div>
+    <div class="prompt"><em>홍보</em>아래 행사 정보를 카드뉴스 4장 분량 문구로 만들어줘. 장별 제목 한 줄, 본문 두 줄.</div>
+    <div class="prompt"><em>요약</em>이 보고서를 처장 보고용으로 A4 반 장 분량으로 줄여줘. 결론 먼저, 근거는 불릿으로.</div>
+    <div class="note warn">
+      <p><b>주의</b> — 예시 문장에 학생 이름·학번·주민등록번호·연락처 같은 <b>개인정보는 넣지 마세요.</b>
+        자료를 검토받아야 한다면 그 부분을 지우거나 ‘○○○’으로 바꿔 올리시면 됩니다.</p>
+    </div>
+  </section>
+
+  <section id="agent">
+    <div class="sec-head"><div class="sec-num">06</div><h2>나만의 에이전트 만들기</h2></div>
+    <p>같은 설명을 매번 다시 쓰고 계신다면 만들 때가 된 것입니다. 첫 화면 <b>나만의 에이전트 → 에이전트 만들기</b>에서
+      역할과 참고 자료를 한 번 등록해 두면, 다음부터는 말만 걸면 됩니다.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th style="width:150px">입력 항목</th><th>이렇게 채우세요</th></tr></thead>
+        <tbody>
+          <tr><td><b>모델·이름</b></td><td>이름은 하는 일이 드러나게 짓습니다. 예를 들면 ‘학사규정 도우미’.</td></tr>
+          <tr><td><b>프롬프트</b></td><td>역할만 한두 줄 적고 오른쪽 <b>요술봉</b>을 누르면 제대로 된 지시문으로 바꿔 줍니다.</td></tr>
+          <tr><td><b>대화 시작 가이드</b></td><td>자주 나오는 질문을 최대 6개까지 버튼으로 걸어 둡니다. 동료가 쓸 때 특히 편합니다.</td></tr>
+          <tr><td><b>참고 파일</b></td><td>규정집·매뉴얼·서식을 올려 둡니다. 파일 하나당 100MB까지 됩니다.</td></tr>
+          <tr><td><b>도구</b></td><td>최대 5개까지 고릅니다. <b>국가법령정보</b>(현행 법령 조회), <b>국가통계포털</b>(KOSIS 통계와 차트),
+            국회 의안정보, 웹 검색, 문서 요약, 시각화 등이 있습니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img loading="lazy" decoding="async" src="assets/agent-create.png" alt="에이전트 만들기 창. 모델 선택, 이름, 아이콘, 설명, 프롬프트 입력란">
+      <figcaption><span>화면 11</span>에이전트 만들기 — 별표(*) 붙은 칸만 채워도 만들어집니다.</figcaption>
+    </figure>
+  </section>
+
+  <section id="account">
+    <div class="sec-head"><div class="sec-num">07</div><h2>계정 · 사용량 · 외부 연동</h2></div>
+    <h3>내 계정 관리</h3>
+    <p>왼쪽 아래 <b>내 계정 관리</b>에서 세 가지를 봅니다.</p>
+    <ul>
+      <li><b>메모리</b> — 대화에서 알게 된 내용을 기억할지 켜고 끕니다. 끄면 그 뒤 대화는 기억하지 않습니다.</li>
+      <li><b>실시간 사용 현황</b> — 모델별로 얼마나 썼는지와 금액이 나옵니다. 요금은 <b>대학 계약으로 처리</b>되며 개인에게 청구되지 않습니다.</li>
+      <li><b>연결한 앱</b> — 어떤 앱에 내 정보가 넘어가는지 확인하고, 필요 없으면 연결을 끊습니다.</li>
+    </ul>
+    <p>왼쪽 아래 <b>사용량</b> 막대는 개인 한도 대비 얼마나 썼는지 보여 주고, 주기마다 다시 0에서 시작합니다. 남은 일수도 함께 표시됩니다.</p>
+    <h3>외부 서비스 연결</h3>
+    <p><b>외부 제공 도구</b>에서 계정을 이으면 에이전트가 메일·일정·문서까지 다룹니다.
+      M365 메일·일정, Google Calendar, Gmail, Google Drive, Notion은 본인이 바로 연결할 수 있고,
+      <b>M365 파일·회의실</b>은 관리자 승인을 거칩니다. 굳이 연결하지 않아도 기본 기능은 전부 그대로 쓰실 수 있습니다.</p>
+  </section>
+
+  <section id="rules">
+    <div class="sec-head"><div class="sec-num">08</div><h2>지켜주실 것 — 짧지만 중요합니다</h2></div>
+    <div class="note warn">
+      <p><b>1. 개인정보와 민감정보는 넣지 않습니다.</b> 학생·교직원의 이름, 학번, 주민등록번호, 연락처, 성적, 건강·상담 기록,
+        비공개 심의 자료가 여기 들어갑니다. 입력창 아래에도 같은 경고가 늘 떠 있습니다.</p>
+    </div>
+    <ul>
+      <li><b>결과는 확인하고 씁니다.</b> 날짜·금액·법령 조항·인용 출처는 원문에서 다시 짚어 보세요. 최종 책임은 작성자에게 있습니다.</li>
+      <li><b>대외로 나가는 문서는 사람이 봅니다.</b> 보도자료나 공고문은 보내기 전에 웍스+의 <b>문서 건강검진</b>과 담당자 검토를 함께 거치시길 권합니다.</li>
+      <li><b>계정은 나눠 쓰지 않습니다.</b> 사용량과 대화 기록이 개인 단위로 남습니다.</li>
+      <li><b>대화 공유 링크는 받는 사람을 확인하고 보냅니다.</b> 링크에는 대화 전체가 담겨 있습니다.</li>
+    </ul>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><div class="sec-num">09</div><h2>자주 묻는 질문</h2></div>
+    <div class="faq"><h4>초대 메일을 못 받았는데 쓸 수 있나요?</h4>
+      <p>네. gov.wrks.ai/ko에서 기관 메일로 직접 가입하시면 바로 쓰실 수 있습니다.</p></div>
+    <div class="faq"><h4>개인 비용이 드나요?</h4>
+      <p>들지 않습니다. 대학 계약으로 제공되고, 화면에 뜨는 금액은 얼마나 썼는지 보여 주는 표시입니다.</p></div>
+    <div class="faq"><h4>어떤 모델을 골라야 하나요?</h4>
+      <p><b>Auto</b>로 두세요. 질문에 맞는 모델이 알아서 붙습니다.</p></div>
+    <div class="faq"><h4>올린 파일과 대화는 어디까지 보이나요?</h4>
+      <p>대화 내용은 대학에 넘어가지 않고 이용 통계만 집계됩니다. 그래도 개인정보가 든 파일은 애초에 올리지 않는 것이 원칙입니다.</p></div>
+    <div class="faq"><h4>번역한 파일은 언제까지 받을 수 있나요?</h4>
+      <p>번역 결과 탭에서 2주 동안 내려받습니다. 필요한 파일은 미리 저장해 두세요.</p></div>
+    <div class="faq"><h4>app.wrks.ai로 들어가도 되나요?</h4>
+      <p>아닙니다. 우리 대학은 공공·교육용인 <b>gov.wrks.ai</b>를 씁니다. 즐겨찾기를 이 주소로 바꿔 두세요.</p></div>
+    <div class="faq"><h4>더 자세한 사용법은 어디서 보나요?</h4>
+      <p>화면 곳곳의 <b>이용 가이드</b> 링크와 공식 문서 <a href="https://docs.wrks.ai/user-guide/signup">docs.wrks.ai</a>에 기능별 설명이 있습니다.</p></div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>한국교원대학교 교직원용 웍스AI 사용 안내 · 2026년 8월 21일 화면 기준(웍스AI v3.0)</p>
+    <p>화면과 기능은 업데이트에 따라 달라질 수 있습니다. 서비스 오류는 support@wrks.ai, 학내 문의는 담당 부서로 연락해 주세요.</p>
+  </div>
+</footer>
+</body>
+</html>
