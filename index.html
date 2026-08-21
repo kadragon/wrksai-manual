@@ -51,6 +51,7 @@ body{
   margin:0; background:var(--ground); color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
   font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:break-word;
 }
 h1,h2,h3,h4{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif; text-wrap:balance; margin:0}
 a{color:var(--accent); text-underline-offset:3px}
@@ -64,7 +65,7 @@ img{max-width:100%; display:block}
 .eyebrow{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace; font-size:12px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--accent); font-weight:600}
 h1{font-size:clamp(30px,4.4vw,46px); font-weight:800; letter-spacing:-.02em; line-height:1.2}
-.lede{max-width:64ch; color:var(--ink-2); font-size:17px; margin:0}
+.lede{max-width:64ch; color:var(--ink-2); font-size:17px; margin:0; text-wrap:pretty}
 .meta{display:flex; flex-wrap:wrap; gap:8px 10px; margin-top:4px}
 .chip{display:inline-flex; align-items:center; gap:8px; background:var(--surface-2); border:1px solid var(--line);
   border-radius:999px; padding:5px 12px; font-size:13px; color:var(--ink-2)}
@@ -252,6 +253,9 @@ footer p{font-size:14px; color:var(--muted); margin:0; max-width:none}
         <p>PDF·워드·엑셀·이미지를 올린 다음 “이 문서 세 줄로 요약해줘”처럼 물어보면 됩니다.</p></li>
       <li><b>결과는 내보내거나 링크로 넘깁니다</b>
         <p>답변 화면 오른쪽 위 <b>내보내기</b>로 파일로 저장하고, <b>대화 공유</b>로 동료에게 링크를 보냅니다.</p></li>
+      <li><b>다른 일을 시작할 때는 새 대화로</b>
+        <p>한 대화에 여러 주제를 섞으면 앞 내용에 끌려 엉뚱한 답이 나옵니다. 업무가 바뀌면 왼쪽 위
+          <b>새 대화 시작</b>을 눌러 새 창에서 진행하세요. 대화는 주제별로 왼쪽 목록에 쌓여 나중에 찾기도 쉽습니다.</p></li>
       <li><b>매번 하는 일은 ‘대화 예약’으로</b>
         <p>첫 화면 아래 <b>대화 예약 추가</b>에 걸어 두면 정한 시각에 알아서 돌아갑니다. 월요일 아침 브리핑처럼 주기가 있는 일에 맞습니다.</p></li>
     </ol>
