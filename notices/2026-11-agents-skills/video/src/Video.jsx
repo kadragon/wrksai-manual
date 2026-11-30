@@ -347,7 +347,7 @@ const Slash = ({dur}) => {
     {f >= T_FILE ? <In d={T_FILE} y={-80} s={0.9} cfg={{damping: 12, stiffness: 140}} style={{position: 'absolute', left: 260, top: 500}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 26, width: 760, padding: '26px 32px', borderRadius: 26, background: '#fff', border: '2px solid ' + C.line, boxShadow: '0 20px 50px rgba(7,45,110,.14)'}}>
         <div style={{width: 84, height: 100, borderRadius: 12, background: C.blue, color: '#fff', fontWeight: 800, fontSize: 24, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 12}}>HWPX</div>
-        <div><div style={{fontSize: 34, fontWeight: 800}}>회의 결과 보고서.hwpx</div><div style={{fontSize: 24, color: C.muted, marginTop: 6}}>한글 파일로 만들어졌어요 · 내려받아 열어 보세요</div></div>
+        <div><div style={{fontSize: 34, fontWeight: 800}}>회의 결과 보고서.hwpx</div><div style={{fontSize: 24, color: C.muted, marginTop: 6}}>한글 파일을 만들었어요 · 내려받아 열어 보세요</div></div>
       </div>
       <Sfx at={T_FILE + 4} s="pop.wav" v={0.45} />
     </In> : null}
