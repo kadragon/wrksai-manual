@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>청라미와 함께하는 웍스AI 새 기능 안내</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --navy:#072D6E; --blue:#03519C; --sky:#E8F0FA; --sky-2:#F4F8FD;
+  --peach:#FFBDA6; --peach-soft:#FFF1EB; --ink:#1A2433; --ink-2:#3A4658; --muted:#6B7686;
+  --line:#D8E2EF; --green:#2EA866; --green-soft:#E7F6EE;
+}
+@page{size:A4;margin:12mm 14mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,sans-serif;color:var(--ink);font-size:10pt;line-height:1.62;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;color:var(--blue);background:var(--sky);padding:.5px 5px;border-radius:5px;font-weight:600}
+b{color:var(--navy)}
+.pb{break-before:page}
+.keep{break-inside:avoid}
+
+/* cover */
+.cover{position:relative;border-radius:22px;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);color:#fff;padding:16px 24px 14px 24px;overflow:hidden;min-height:168px}
+.cover::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+.cover .kicker{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 11px;font-size:8.5pt;font-weight:600}
+.cover h1{margin:9px 0 4px;font-size:22pt;line-height:1.25;font-weight:800;letter-spacing:-.5px;max-width:62%}
+.cover h1 em{font-style:normal;color:var(--peach)}
+.cover p{margin:0;font-size:10pt;opacity:.95;max-width:58%}
+.cover .chips{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:62%}
+.cover .chips span{background:#fff;color:var(--navy);border-radius:99px;padding:2px 10px;font-size:8.5pt;font-weight:700}
+.cover img{position:absolute;right:14px;bottom:6px;width:235px;z-index:1}
+
+/* bubble */
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0;break-inside:avoid}
+.say img{width:54px;flex:none}
+.say .bubble{position:relative;background:var(--sky);border-radius:16px;padding:9px 13px;font-size:9.6pt}
+.say .bubble::before{content:"";position:absolute;left:-7px;top:16px;border:7px solid transparent;border-right-color:var(--sky);border-left:0}
+.say.peach .bubble{background:var(--peach-soft)}
+.say.peach .bubble::before{border-right-color:var(--peach-soft)}
+.say.green .bubble{background:var(--green-soft)}
+.say.green .bubble::before{border-right-color:var(--green-soft)}
+.say .who{font-weight:800;color:var(--blue);font-size:8.5pt;display:block;margin-bottom:1px}
+
+h2{display:flex;align-items:center;gap:9px;font-size:15pt;margin:16px 0 6px;color:var(--navy);letter-spacing:-.3px}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:var(--blue);color:#fff;font-size:11pt;font-weight:800}
+h3{font-size:11pt;margin:12px 0 5px;color:var(--navy)}
+p{margin:4px 0}
+.lead{color:var(--ink-2)}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%}
+.cap{font-size:8pt;color:var(--muted);margin:3px 0 6px}
+.center{margin-left:auto;margin-right:auto}
+
+/* agents */
+.agents{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.agent{border:1.5px solid var(--line);border-radius:16px;padding:8px 11px;background:#fff;break-inside:avoid}
+.agent .hd{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.agent .ic{width:30px;height:30px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:15pt}
+.agent h4{margin:0;font-size:11.5pt;color:var(--navy)}
+.agent .when{font-size:9pt;color:var(--ink-2);margin:2px 0 6px}
+.agent .src{font-size:7.6pt;color:var(--muted);margin-bottom:4px;line-height:1.5}
+.agent .q{display:inline-block;background:var(--blue);color:#fff;border-radius:12px 12px 12px 3px;padding:3px 9px;font-size:8.3pt;margin:2px 0;line-height:1.45}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0}
+.steps li{counter-increment:s;position:relative;padding-left:27px;margin:6px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--peach);color:var(--navy);font-size:9pt;font-weight:800;display:flex;align-items:center;justify-content:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:9pt;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:5px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--sky);color:var(--navy);font-weight:800}
+td:first-child{white-space:nowrap}
+
+.box{border-radius:14px;padding:9px 13px;margin:9px 0;font-size:9.2pt;break-inside:avoid}
+.box.warn{background:var(--peach-soft);border:1.5px solid #F7C9B6}
+.box.tip{background:var(--green-soft);border:1.5px solid #BFE6CF}
+.box .t{font-weight:800;color:var(--navy);display:block;margin-bottom:2px}
+
+.stepcard{border:1.5px solid var(--line);border-radius:16px;padding:9px 11px;background:#fff;break-inside:avoid}
+.stepcard .lab{display:flex;align-items:center;gap:7px;font-weight:800;color:var(--navy);font-size:10pt;margin-bottom:6px}
+.stepcard .lab span{width:22px;height:22px;border-radius:8px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9pt}
+
+ul.rules{list-style:none;padding:0;margin:6px 0}
+ul.rules li{position:relative;padding-left:22px;margin:5px 0}
+ul.rules li::before{content:"✓";position:absolute;left:3px;top:0;color:var(--blue);font-weight:900}
+
+footer{margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--sky-2);display:flex;align-items:center;gap:14px;font-size:8.6pt;color:var(--ink-2)}
+footer img{height:44px}
+</style></head>
+<body>
+
+<section class="cover">
+  <span class="kicker">정보전산원 · 교직원 안내</span>
+  <h1>웍스AI에 <em>새 기능</em>이 생겼어요!</h1>
+  <p>우리 학교 업무를 도와줄 <b style="color:#fff">직원 에이전트 4명</b>, 그리고 자주 하는 일을 <b style="color:#fff">/명령어</b> 하나로 끝내는 <b style="color:#fff">스킬</b>을 소개해요.</p>
+  <div class="chips"><span>접속 gov.wrks.ai/ko</span><span>@knue.ac.kr 기관 메일로 로그인</span><span>2026. 11. 30. 화면 기준</span></div>
+  <img src="m-teach.png" alt="안내판 앞의 청라미">
+</section>
+
+<div class="say"><img src="f-smile.png" alt="웃는 청라미"><div class="bubble"><span class="who">청라미</span>안녕하세요, 우리 학교 마스코트 청라미예요! 공문을 다듬거나 규정·예산을 찾아볼 때, 매번 같은 양식으로 보고서를 쓸 때 웍스AI가 훨씬 편해졌어요. 같이 하나씩 살펴봐요.</div></div>
+
+<h2><span class="no">1</span>직원 에이전트 4명을 소개해요</h2>
+<p class="lead">웍스AI 첫 화면 아래 <b>‘에이전트를 골라 일을 맡겨주세요’</b>에서 <b>직원 에이전트 → 행정</b>을 누르면 만날 수 있어요. 카드를 누르면 바로 대화가 시작되고, 따로 설정할 건 없어요.</p>
+<div class="shot center" style="width:46%;margin-top:4px"><img src="05-agents.png" alt="직원 에이전트 목록"></div>
+<p class="cap" style="text-align:center">첫 화면의 직원 에이전트 목록이에요. ☆를 누르면 즐겨찾기에 담겨요.</p>
+
+<div class="agents">
+  <div class="agent">
+    <div class="hd"><div class="ic">📝</div><h4>공문다듬이</h4></div>
+    <p class="when">공문을 붙여 넣으면 <b>공문서 작성 기준</b>에 맞게 다듬어 줘요.</p>
+    <div class="src">참고 기준: 「행정업무의 운영 및 혁신에 관한 규정」·시행규칙, 행정안전부 「행정업무운영실무」, 국립국어원 「한눈에 알아보는 공공언어 바로 쓰기」, 한글 맞춤법 등</div>
+    <span class="q">이 공문을 전체적으로 다듬어줘</span><br><span class="q">이 공문의 제목과 표현이 적절한지 검토해줘</span>
+  </div>
+  <div class="agent">
+    <div class="hd"><div class="ic">✉️</div><h4>메일다듬이</h4></div>
+    <p class="when">업무 메일을 <b>받는 사람과 목적</b>에 맞게 다듬고, 일정·첨부처럼 빠진 정보도 짚어 줘요.</p>
+    <div class="src">제목·문장·어조·요청사항을 한 번에 정리해요.</div>
+    <span class="q">이 업무 이메일을 바로 보낼 수 있게 다듬어줘</span><br><span class="q">외부 기관에 보내는 메일인데 공식적으로 다듬어줘</span>
+  </div>
+  <div class="agent">
+    <div class="hd"><div class="ic">💰</div><h4>예산길잡이</h4></div>
+    <p class="when">예산 집행 기준을 물으면 <b>지침과 법령 근거</b>를 들어 알려 줘요.</p>
+    <div class="src">근거 자료: 2026학년도 국립대학회계 예산집행 기본지침, 우리 대학 대학회계 자체지침, 제2차 추가경정예산 명세서, 회계감사 지적 사례, 관련 법령 (자료 기준 2026. 9. 14.)</div>
+    <span class="q">관서업무추진비는 꼭 법인카드로 결제해야 하나요?</span><br><span class="q">2차 추경에서 늘고 줄어든 예산을 정리해줘</span>
+  </div>
+  <div class="agent">
+    <div class="hd"><div class="ic">⚖️</div><h4>규정길잡이</h4></div>
+    <p class="when">학내 규정을 물으면 <b>해당 조항</b>을 찾아 근거와 함께 알려 줘요.</p>
+    <div class="src">근거 자료: 한국교원대학교 규정, 국가법령정보 (규정 업데이트 2026. 8. 31.)</div>
+    <span class="q">자퇴하려면 언제까지 신청해야 하나요?</span><br><span class="q">일상감사를 받아야 하는 금액 기준이 얼마예요?</span>
+  </div>
+</div>
+
+<div class="say green"><img src="f-curious.png" alt="궁금한 표정의 청라미"><div class="bubble"><span class="who">청라미의 꿀팁</span>한 대화에는 한 가지 질문만 하는 게 좋아요. 예산·규정 답변에는 근거 조항이 붙으니, 실제 업무에 쓰기 전에 <b>원문을 한 번 더</b> 확인해 주세요. 카드에 적힌 <b>자료 기준일</b> 뒤에 바뀐 내용은 아직 반영되지 않았어요.</div></div>
+
+<h2 class="pb"><span class="no">2</span>새 기능, ‘스킬’이 뭐예요?</h2>
+<p class="lead"><b>스킬</b>은 자주 하는 일의 요령을 AI에게 미리 알려 둔 <b>업무 메모장</b>이에요. 대화창에 <code>/스킬이름</code>을 입력하면 매번 같은 방식으로 일을 처리해 줘요. 예를 들어 <code>/hwpx-docs</code>를 부르면 보고서·기안문을 한글(HWPX) 파일로 만들어 줘요.</p>
+<table>
+  <tr><th style="width:18%">이름</th><th>한마디로</th></tr>
+  <tr><td>스킬</td><td>업무 요령(양식, 순서, 주의할 점)을 적어 둔 메모장</td></tr>
+  <tr><td>에이전트</td><td>그 요령대로 일을 대신 해 주는 AI 담당자</td></tr>
+  <tr><td>워크플로우</td><td>‘매주 금요일 오후’처럼 정해 둔 때에 알아서 실행</td></tr>
+</table>
+
+<h3>스킬은 이렇게 불러요</h3>
+<div class="two">
+  <div>
+    <ol class="steps">
+      <li>첫 화면 가운데 입력창에 <code>/</code>를 입력해요.</li>
+      <li>스킬 목록이 뜨면 원하는 걸 골라요. <code>/hwp</code>처럼 앞글자만 쳐도 금방 찾아요.</li>
+      <li>스킬 이름 뒤에 할 일을 적고 보내요.<br><span style="color:var(--muted);font-size:8.5pt">예) /gaejosik 아래 회의 메모를 개조식으로 바꿔줘</span></li>
+    </ol>
+    <p style="font-size:9pt">왼쪽 메뉴 <b>스킬</b>에서 목록을 구경하다가 <b>대화에서 쓰기</b>를 눌러도 돼요.</p>
+  </div>
+  <div>
+    <div class="shot"><img src="06-slash.png" alt="입력창에 /를 입력하면 뜨는 스킬 목록"></div>
+    <p class="cap">입력창에 <code>/hwp</code>를 입력하면 맞는 스킬이 바로 떠요.</p>
+  </div>
+</div>
+
+<div class="say peach"><img src="f-panic.png" alt="당황한 청라미"><div class="bubble"><span class="who">청라미가 당황했던 일</span>직원 에이전트 4명과 대화하는 중에는 스킬이 실행되지 않아요(코드 실행이 꺼져 있거든요). 스킬은 <b>첫 화면의 기본 대화창</b>에서 불러 주세요. 그리고 한 메시지에는 <b>스킬 하나만</b> 부를 수 있어요.</div></div>
+
+<h3>바로 써 볼 만한 웍스 공식 스킬</h3>
+<table>
+  <tr><th style="width:22%">스킬</th><th>이럴 때 좋아요</th></tr>
+  <tr><td><code>/hwpx-docs</code></td><td>보고서·기안문·신청서를 한글 파일로 만들고, 워드 파일도 한글로 옮겨요.</td></tr>
+  <tr><td><code>/gaejosik</code></td><td>줄글을 □ ○ - 기호를 쓰는 보고서 개조식으로 바꿔요.</td></tr>
+  <tr><td><code>/docx-report</code></td><td>보고서·회의록·기안문을 결재란까지 갖춘 워드 양식으로 만들어요.</td></tr>
+  <tr><td><code>/pptx-deck</code></td><td>보고·교육·제안 발표자료를 만들어요.</td></tr>
+  <tr><td><code>/xlsx-sheet</code></td><td>예산·정산·명단·일정표를 수식과 인쇄 설정까지 맞춘 엑셀로 만들어요.</td></tr>
+  <tr><td><code>/xlsx-merge</code></td><td>여러 사람이 낸 엑셀을 한 표로 모으고 중복·빈칸을 알려 줘요.</td></tr>
+  <tr><td><code>/xlsx-compare</code></td><td>두 엑셀 파일에서 바뀐 값과 한쪽에만 있는 항목을 찾아요.</td></tr>
+  <tr><td><code>/xlsx-survey</code></td><td>구글·네이버·MS 폼 응답을 문항별 응답 수·평균·차트로 정리해요.</td></tr>
+  <tr><td><code>/minwon-reply</code></td><td>민원과 처리 결과·근거를 주면 회신 초안을 써요.</td></tr>
+  <tr><td><code>/weekly-merge</code></td><td>팀원 주간보고를 한 장으로 합치고 빠진 내용을 알려 줘요.</td></tr>
+</table>
+<p class="cap">이 밖에도 PPT 프로, 엑셀 분석, 견적서·거래명세서, 드라이브 정리 등 웍스 공식 스킬이 모두 16개 있어요(왼쪽 메뉴 → 스킬).</p>
+
+<h2 class="pb"><span class="no">3</span>나만의 스킬도 만들 수 있어요</h2>
+<div class="two" style="grid-template-columns:1fr 46%;align-items:center">
+  <div>
+    <p class="lead">“이 설명 또 쓰고 있네?” 싶은 일이 있다면 스킬로 만들 때예요. 왼쪽 메뉴 <b>스킬</b>에서 고르면 돼요.</p>
+    <ul class="rules">
+      <li><b>대화로 만들기(추천)</b> — 할 일을 평소 말투로 적고 양식·예시 파일을 올리면, AI가 몇 가지 묻고 스킬을 만들어 줘요.</li>
+      <li><b>파일로 등록</b> — 이미 만들어 둔 <code>SKILL.md</code>나 ZIP 파일이 있으면 그대로 올려요.</li>
+      <li>만든 스킬은 <b>내 스킬</b>에 쌓이고, <code>/이름</code>으로 불러 써요. 나중에 대화로 고칠 수도 있어요.</li>
+    </ul>
+  </div>
+  <div class="shot"><img src="04-skill-list.png" alt="스킬 목록 화면"></div>
+</div>
+
+<h3>따라 해 봐요 — ‘교육훈련 결과 보고서’ 스킬 만들기 (실제 화면)</h3>
+<p style="font-size:9.3pt">교육을 다녀올 때마다 같은 양식으로 쓰는 교육훈련 결과 보고서를 스킬로 만들어 봤어요. 한 번 만들어 두면 다음부터는 메모만 주고 한글 파일을 받을 수 있어요.</p>
+
+<div class="two" style="margin-top:6px">
+  <div class="stepcard">
+    <div class="lab"><span>1</span>할 일 적고, 예전 보고서 올리기</div>
+    <div class="shot"><img src="10-create-filled.png" alt="대화로 만들기 입력 화면"></div>
+    <p class="cap">스킬 → <b>대화로 만들기</b>. 할 일을 적고 예전에 쓴 보고서(HWPX)를 올린 뒤 <b>대화 시작</b>!</p>
+  </div>
+  <div class="stepcard">
+    <div class="lab"><span>2</span>AI가 묻는 말에 답하기</div>
+    <div class="shot"><img src="c-choice.png" alt="AI가 선택지를 주고 묻는 화면"></div>
+    <p class="cap">AI가 스킬 초안을 보여 주고 정할 것을 선택지로 물어봐요. 고르거나 직접 적어서 답하면 돼요.</p>
+  </div>
+</div>
+<div class="two" style="margin-top:9px">
+  <div class="stepcard">
+    <div class="lab"><span>3</span>“등록해줘” 하면 완성</div>
+    <div class="shot"><img src="c-registered.png" alt="스킬 등록 완료 카드"></div>
+    <p class="cap">초안이 마음에 들면 “등록해줘”라고 답해요. <b>내 스킬</b>에 <code>/training-report-writer</code>가 생겼어요.</p>
+  </div>
+  <div class="stepcard">
+    <div class="lab"><span>4</span>써 보고, 아쉬우면 대화로 고치기</div>
+    <p style="font-size:9pt;margin:2px 0">등록 카드의 <b>새 대화에서 시험하기</b>로 바로 써 봐요. 결과가 아쉬우면 <code>/skill-creator</code>를 부르고 문제를 그대로 적어서 고쳐 달라고 하면 돼요.</p>
+    <div class="say" style="margin:8px 0 0"><img src="f-basic.png" alt="청라미" style="width:40px"><div class="bubble" style="font-size:8.6pt"><span class="who">청라미</span>실제로 처음 만든 스킬은 한글 파일이 잘 열리지 않았어요. “웍스 공식 <code>/hwpx-docs</code>로 만들도록 고쳐줘”라고 하니 바로 고쳐졌어요!</div></div>
+  </div>
+</div>
+
+<div class="stepcard keep" style="margin-top:9px">
+  <div class="lab"><span>5</span>이제는 메모만 주면 한글 파일이 뚝딱</div>
+  <div class="two" style="grid-template-columns:53% 1fr;align-items:start">
+    <div>
+      <div class="shot"><img src="c-use.png" alt="스킬을 불러 보고서를 만든 대화"></div>
+      <p class="cap">첫 메시지에서 <code>/hwpx-docs</code>를 불러 두고, 다음 메시지에서 <code>/training-report-writer</code>와 메모를 보냈어요.</p>
+    </div>
+    <div>
+      <div class="shot"><img src="c-preview-crop.png" alt="만들어진 교육훈련 결과 보고서"></div>
+      <p class="cap">눈 모양 아이콘으로 미리 본 결과예요. 내려받아 한글에서 열어 확인하고 쓰면 돼요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="box tip"><span class="t">💡 알아 두면 좋아요</span>
+① 한 메시지에는 스킬 <b>하나만</b> 부를 수 있어요. 한글 파일을 만드는 내 스킬은 먼저 <code>/hwpx-docs</code>를 불러 둔 다음 메시지에서 불러 주세요.<br>
+② 스킬을 만들거나 고칠 때는 입력창 오른쪽에서 모델을 <b>Claude Sonnet 이상</b>으로 바꾸면 결과가 더 안정적이에요.<br>
+③ 올린 HWPX는 글자 위주로 읽혀서 원본의 글꼴·표 모양까지 똑같이 옮겨지지는 않아요. 항목 순서와 기호를 맞춰 새로 만들어요.</div>
+
+<div class="keep">
+<h2><span class="no">4</span>이것만은 꼭 지켜 주세요</h2>
+<div class="two" style="grid-template-columns:1fr 120px;align-items:center">
+  <ul class="rules">
+    <li><b>개인정보·민감정보는 넣지 않아요.</b> 학생·교직원의 이름, 학번, 주민등록번호, 연락처, 성적, 상담 기록이 여기에 해당해요. 꼭 필요하면 ‘○○○’으로 바꿔서 올려 주세요.</li>
+    <li><b>결과는 꼭 확인하고 써요.</b> 날짜·금액·조항 번호는 원문과 대조하고, 만든 한글·엑셀 파일은 직접 열어 서식과 쪽수를 확인해요.</li>
+    <li><b>밖으로 나가는 문서는 사람이 마지막으로 봐요.</b> 공문다듬이로 다듬은 공문도 결재 전에 담당자가 검토해요.</li>
+  </ul>
+  <img src="m-cheer.png" alt="응원하는 청라미" style="width:120px">
+</div>
+</div>
+
+<footer>
+  <img src="logo.png" alt="한국교원대학교">
+  <div>더 자세한 사용법은 <b>웍스AI 업무 활용 매뉴얼</b>(kadragon.github.io/wrksai-manual)과 공식 문서(docs.wrks.ai)에서 볼 수 있어요.<br>
+  궁금한 점은 <b>정보전산원 강동욱(043-230-3346)</b>에게 편하게 물어봐 주세요. 화면과 기능은 업데이트에 따라 달라질 수 있어요.</div>
+</footer>
+</body></html>

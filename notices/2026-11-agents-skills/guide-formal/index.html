@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>웍스AI 직원 에이전트·스킬 안내</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ground:#F4F7FB; --surface:#FFFFFF; --surface-2:#EDF2F9;
+  --ink:#141B26; --ink-2:#2C3746; --muted:#5A6675;
+  --accent:#17458F; --accent-2:#2C6BD1; --accent-soft:#E6EEFA;
+  --warn:#8A5000; --warn-soft:#FBF0DF; --warn-line:#E7C489;
+  --ok:#146149; --ok-soft:#E2F2EC;
+  --line:#D9E1EC; --line-soft:#E8EDF4;
+}
+@page{size:A4;margin:14mm 15mm 14mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;color:var(--ink);font-size:10pt;line-height:1.6;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+code,.cmd{font-family:"JetBrains Mono",monospace;font-size:.92em;color:var(--accent);background:var(--accent-soft);padding:0 .3em;border-radius:3px}
+header{background:var(--accent);color:#fff;border-radius:10px;padding:14px 20px 12px;margin-bottom:10px}
+header .kicker{font-size:8.5pt;opacity:.85;letter-spacing:.02em}
+header h1{margin:2px 0 6px;font-size:19pt;line-height:1.3;font-weight:800}
+header p{margin:0;font-size:9.5pt;opacity:.95}
+header .meta{margin-top:10px;display:flex;gap:18px;font-size:8.5pt;opacity:.9}
+header .meta b{font-weight:700}
+h2{font-size:13.5pt;margin:12px 0 5px;color:var(--accent);display:flex;align-items:baseline;gap:8px}
+h2 .no{font-family:"JetBrains Mono",monospace;font-size:10pt;color:var(--accent-2)}
+h3{font-size:10.5pt;margin:12px 0 4px}
+p{margin:4px 0}
+.lead{color:var(--ink-2)}
+.shot{margin:6px 0 3px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.shot img{display:block;width:100%}
+.cap{font-size:8pt;color:var(--muted);margin:0 0 8px}
+.agents{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.agent{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--surface);break-inside:avoid}
+.agent h4{margin:0 0 2px;font-size:10.5pt}
+.agent .what{margin:0 0 5px;color:var(--ink-2);font-size:9pt}
+.agent .src{font-size:8pt;color:var(--muted);margin-bottom:5px}
+.agent .ex{font-size:8.5pt;background:var(--surface-2);border-radius:5px;padding:4px 7px}
+.agent .ex span{display:block}
+.agent .ex span::before{content:"예) ";color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:9pt;margin-top:6px}
+th,td{border-bottom:1px solid var(--line-soft);padding:5px 6px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-weight:700;color:var(--ink-2)}
+td:first-child{white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0}
+.steps li{counter-increment:s;position:relative;padding-left:24px;margin:4px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--accent);color:#fff;font-size:8pt;font-weight:700;display:flex;align-items:center;justify-content:center}
+.note{border:1px solid var(--warn-line);background:var(--warn-soft);color:var(--ink);border-radius:8px;padding:8px 11px;margin:8px 0;font-size:9pt;break-inside:avoid}
+.note b{color:var(--warn)}
+.tip{border:1px solid #BFE0D2;background:var(--ok-soft);border-radius:8px;padding:8px 11px;margin:8px 0;font-size:9pt;break-inside:avoid}
+.tip b{color:var(--ok)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pb{break-before:page}
+footer{margin-top:16px;padding-top:8px;border-top:1px solid var(--line);font-size:8.5pt;color:var(--muted)}
+ul.rules{margin:4px 0;padding-left:18px}
+ul.rules li{margin:2px 0}
+</style></head>
+<body>
+<header>
+  <div class="kicker">한국교원대학교 정보전산원 · 교직원 안내</div>
+  <h1>웍스AI, 이제 이렇게 더 쓸 수 있습니다<br>직원 에이전트 4종 · 스킬 기능</h1>
+  <p>우리 대학 업무 자료를 미리 넣어 둔 <b>직원 에이전트 4종</b>과, 반복 업무를 <code style="background:rgba(255,255,255,.18);color:#fff">/명령어</code> 하나로 처리하는 <b>스킬</b> 기능을 소개합니다.</p>
+  <div class="meta"><span><b>접속</b> gov.wrks.ai/ko</span><span><b>계정</b> @knue.ac.kr 기관 메일</span><span><b>기준</b> 2026. 11. 30. 화면</span></div>
+</header>
+
+<h2><span class="no">01</span>직원 에이전트 4종</h2>
+<p class="lead">첫 화면 아래 <b>‘에이전트를 골라 일을 맡겨주세요’</b>에서 <b>직원 에이전트 → 행정</b> 탭을 누르면 됩니다. 카드를 누르면 대화가 시작되고, 따로 설정할 것은 없습니다.</p>
+<div class="shot" style="width:82%;margin-left:auto;margin-right:auto"><img src="05-agents.png" alt="직원 에이전트 목록 화면"></div>
+<p class="cap" style="text-align:center">화면 1 첫 화면의 직원 에이전트 목록입니다. 별(☆)을 누르면 즐겨찾기에 등록됩니다.</p>
+
+<div class="agents">
+  <div class="agent">
+    <h4>📝 공문다듬이</h4>
+    <p class="what">작성한 공문을 붙여 넣으면 공문서 작성 기준에 맞게 다듬어 줍니다.</p>
+    <div class="src">참고 기준: 「행정업무의 운영 및 혁신에 관한 규정」과 시행규칙, 행정안전부 「행정업무운영실무」, 국립국어원 「한눈에 알아보는 공공언어 바로 쓰기」, 한글 맞춤법 등</div>
+    <div class="ex"><span>이 공문을 전체적으로 다듬어줘</span><span>이 공문을 최소한으로 교정해줘</span><span>이 공문의 제목과 표현이 적절한지 검토해줘</span></div>
+  </div>
+  <div class="agent">
+    <h4>✉️ 메일다듬이</h4>
+    <p class="what">업무 메일을 받는 사람과 목적에 맞게 다듬고, 일정·첨부처럼 빠진 정보도 짚어 줍니다.</p>
+    <div class="src">제목·문장·어조·요청사항을 함께 정리합니다.</div>
+    <div class="ex"><span>이 업무 이메일을 바로 보낼 수 있게 다듬어줘</span><span>이 메일의 제목과 본문을 검토하고 빠진 내용도 확인해줘</span><span>외부 기관에 보내는 메일인데, 공식적이고 자연스럽게 다듬어줘</span></div>
+  </div>
+  <div class="agent">
+    <h4>💰 예산길잡이</h4>
+    <p class="what">예산 집행 기준을 물으면 지침과 법령의 근거를 들어 답합니다.</p>
+    <div class="src">근거 자료: 2026학년도 국립대학회계 예산집행 기본지침, 우리 대학 대학회계 자체지침, 제2차 추가경정예산 명세서, 회계감사 지적 사례, 관련 법령 (자료 기준 2026. 9. 14.)</div>
+    <div class="ex"><span>관서업무추진비는 꼭 법인카드로 결제해야 하나요?</span><span>2차 추경에서 늘어난 예산과 줄어든 예산을 정리해줘</span></div>
+  </div>
+  <div class="agent">
+    <h4>⚖️ 규정길잡이</h4>
+    <p class="what">학내 규정을 물으면 해당 조항을 찾아 근거와 함께 답합니다.</p>
+    <div class="src">근거 자료: 한국교원대학교 규정, 국가법령정보 (규정 업데이트 2026. 8. 31.)</div>
+    <div class="ex"><span>자퇴하려면 언제까지 신청해야 하나요?</span><span>일상감사를 받아야 하는 금액 기준이 얼마인가요?</span></div>
+  </div>
+</div>
+
+<div class="tip"><b>잘 쓰는 요령</b> — 한 대화에는 한 가지 질문만 하세요. 예산·규정 답변에는 근거 조항이 붙으니, 실제 업무에 쓰기 전에 <b>원문 조항을 한 번 더 확인</b>해 주세요. 각 카드에 적힌 <b>자료 기준일</b> 이후에 바뀐 내용은 답에 반영되지 않습니다.</div>
+
+<h2 class="pb"><span class="no">02</span>새 기능: 스킬</h2>
+<p class="lead"><b>스킬</b>은 자주 하는 업무의 요령을 AI에게 미리 알려 둔 설명서입니다. 대화창에 <code>/스킬이름</code>을 입력하면 매번 같은 방식으로 일을 처리해 줍니다. 예를 들어 <code>/hwpx-docs</code>는 보고서·기안문을 한글(HWPX) 파일로 만들어 줍니다.</p>
+<table>
+  <tr><th style="width:18%">구분</th><th>하는 일</th></tr>
+  <tr><td>스킬</td><td>업무 요령(양식, 순서, 주의할 점)을 정리한 설명서</td></tr>
+  <tr><td>에이전트</td><td>그 요령대로 일을 대신 해 주는 AI 담당자</td></tr>
+  <tr><td>워크플로우</td><td>‘매주 금요일 오후’처럼 정해 둔 때에 알아서 실행</td></tr>
+</table>
+
+<h3>스킬 쓰는 법</h3>
+<div class="two">
+  <div>
+    <ol class="steps">
+      <li>첫 화면 가운데 입력창에 <code>/</code>를 입력합니다.</li>
+      <li>스킬 목록이 뜨면 원하는 스킬을 고릅니다. <code>/hwp</code>처럼 앞글자를 치면 바로 좁혀집니다.</li>
+      <li>스킬 이름 뒤에 할 일을 적고 보냅니다. 한 메시지에는 스킬 하나만 부를 수 있습니다.<br><span style="color:var(--muted);font-size:8.5pt">예) /gaejosik 아래 회의 메모를 보고서 개조식으로 바꿔줘</span></li>
+    </ol>
+    <p style="font-size:9pt">왼쪽 메뉴의 <b>스킬</b>에서 목록을 둘러보고 <b>대화에서 쓰기</b>를 눌러도 됩니다.</p>
+  </div>
+  <div>
+    <div class="shot" style="margin-top:4px"><img src="06-slash.png" alt="입력창에 /를 입력하면 뜨는 스킬 목록"></div>
+    <p class="cap">화면 2 입력창에 <code>/hwp</code>를 입력하면 맞는 스킬이 바로 뜹니다.</p>
+  </div>
+</div>
+
+<div class="note"><b>스킬은 첫 화면의 기본 대화창에서 쓰세요.</b> 직원 에이전트 4종은 코드 실행이 꺼져 있어서 스킬 실행, 파일 만들기, 엑셀 계산을 할 수 없습니다. 에이전트 화면에 ‘이번에만 코드 실행 허용하기’ 안내가 뜨면 이 때문입니다.</div>
+
+<h3>업무에 바로 쓸 만한 웍스 공식 스킬</h3>
+<table>
+  <tr><th style="width:23%">스킬</th><th>이럴 때 씁니다</th></tr>
+  <tr><td><code>/hwpx-docs</code></td><td>보고서·기안문·신청서를 한글 파일로 만들고, 워드 파일을 한글로 옮깁니다.</td></tr>
+  <tr><td><code>/gaejosik</code></td><td>줄글을 □ ○ - 기호를 쓰는 보고서 개조식으로 바꿉니다.</td></tr>
+  <tr><td><code>/docx-report</code></td><td>보고서·회의록·기안문을 결재란까지 갖춘 워드 양식으로 만듭니다.</td></tr>
+  <tr><td><code>/pptx-deck</code></td><td>보고·교육·제안 발표자료를 만듭니다.</td></tr>
+  <tr><td><code>/xlsx-sheet</code></td><td>예산·정산·명단·일정표를 수식과 인쇄 설정까지 맞춰 엑셀로 만듭니다.</td></tr>
+  <tr><td><code>/xlsx-merge</code></td><td>여러 사람이 낸 엑셀을 한 표로 모으고 중복·빈칸을 짚어 줍니다.</td></tr>
+  <tr><td><code>/xlsx-compare</code></td><td>두 엑셀 파일에서 바뀐 값과 한쪽에만 있는 항목을 찾습니다.</td></tr>
+  <tr><td><code>/xlsx-survey</code></td><td>구글·네이버·MS 폼 응답을 문항별 응답 수·평균·차트로 정리합니다.</td></tr>
+  <tr><td><code>/minwon-reply</code></td><td>민원과 처리 결과·근거를 주면 회신 초안을 씁니다.</td></tr>
+  <tr><td><code>/weekly-merge</code></td><td>팀원 주간보고를 한 장으로 합치고 빠진 내용을 알려 줍니다.</td></tr>
+</table>
+<p class="cap" style="margin-top:4px">이 밖에도 PPT 프로, 엑셀 분석, 견적서·거래명세서, 드라이브 정리 스킬 등 웍스 공식 스킬 16종이 있습니다(왼쪽 메뉴 → 스킬).</p>
+
+<h3 class="pb" style="margin-top:0">나만의 스킬 만들기</h3>
+<div class="shot" style="width:64%;margin-left:auto;margin-right:auto"><img src="04-skill-list.png" alt="스킬 목록 화면"></div>
+<p class="cap" style="text-align:center">화면 3 왼쪽 메뉴의 스킬 화면입니다. 웍스 공식 스킬과 내가 만든 스킬을 한곳에서 보고 고릅니다.</p>
+<ul class="rules">
+  <li><b>대화로 만들기(추천)</b> — 스킬 화면에서 <b>대화로 만들기</b>를 누르거나 대화창에서 <code>/skill-creator</code>를 부릅니다. 맡길 일을 평소 말투로 적고 양식·예시 파일을 올리면, AI가 기준·양식·계산을 몇 가지 묻고 스킬을 만들어 줍니다.</li>
+  <li><b>파일로 등록</b> — 이미 만들어 둔 <code>SKILL.md</code>나 ZIP 파일이 있으면 그대로 올립니다.</li>
+  <li>만든 스킬은 <b>내 스킬</b>에 쌓이고, 다른 스킬처럼 <code>/이름</code>으로 불러 씁니다. 만든 뒤에도 대화로 고칠 수 있습니다.</li>
+</ul>
+
+<h3>만들기 사례 — 교육훈련 결과 보고서 스킬 (실제 화면)</h3>
+<p style="font-size:9.2pt">교육을 다녀올 때마다 같은 양식으로 쓰는 교육훈련 결과 보고서를 스킬로 만들었습니다. 한 번 만들어 두면 다음부터는 메모만 주고 한글 파일을 받습니다.</p>
+
+<div class="two" style="align-items:start;margin-top:6px">
+  <div style="break-inside:avoid">
+    <p style="margin:0 0 3px"><b><span class="cmd" style="background:var(--accent);color:#fff">1</span> 할 일 적고 예전 보고서 올리기</b></p>
+    <div class="shot" style="margin-top:0"><img src="10-create-filled.png" alt="대화로 만들기 입력 화면"></div>
+    <p class="cap">스킬 화면 → 대화로 만들기. 할 일을 평소 말투로 적고, 예전에 쓴 보고서(HWPX)를 참고 파일로 올린 뒤 <b>대화 시작</b>을 누릅니다.</p>
+  </div>
+  <div style="break-inside:avoid">
+    <p style="margin:0 0 3px"><b><span class="cmd" style="background:var(--accent);color:#fff">2</span> AI 질문에 답하기</b></p>
+    <div class="shot" style="margin-top:0"><img src="c-choice.png" alt="AI가 선택지를 주고 묻는 화면"></div>
+    <p class="cap">AI가 스킬 초안을 보여 주고, 정할 것을 선택지로 묻습니다. 고르거나 직접 적어 답하면 초안이 바뀝니다.</p>
+  </div>
+</div>
+
+<div class="two" style="align-items:start">
+  <div style="break-inside:avoid">
+    <p style="margin:0 0 3px"><b><span class="cmd" style="background:var(--accent);color:#fff">3</span> “등록해줘”로 마무리</b></p>
+    <div class="shot" style="margin-top:0"><img src="c-registered.png" alt="스킬 등록 완료 카드"></div>
+    <p class="cap">초안이 마음에 들면 “등록해줘”라고 답합니다. <b>내 스킬</b>에 <code>/training-report-writer</code>가 생깁니다.</p>
+  </div>
+  <div style="break-inside:avoid">
+    <p style="margin:0 0 3px"><b><span class="cmd" style="background:var(--accent);color:#fff">4</span> 시험하고 대화로 고치기</b></p>
+    <p style="font-size:9pt;margin:2px 0">등록 카드의 <b>새 대화에서 시험하기</b>로 바로 써 봅니다. 결과가 마음에 들지 않으면 <code>/skill-creator</code>를 부르고 문제를 그대로 적어 고쳐 달라고 하면 됩니다.</p>
+    <p style="font-size:9pt;margin:2px 0;color:var(--muted)">실제로 처음 만든 스킬은 한글 파일이 제대로 열리지 않았습니다. “웍스 공식 <code>/hwpx-docs</code>로 만들도록 고쳐줘”라고 요청해 바로잡았습니다.</p>
+  </div>
+</div>
+
+<div style="break-inside:avoid">
+<p style="margin:8px 0 3px"><b><span class="cmd" style="background:var(--accent);color:#fff">5</span> 다음부터는 메모만 주고 한글 파일 받기</b></p>
+<div class="two" style="grid-template-columns:52% 1fr;align-items:start">
+  <div>
+    <div class="shot" style="margin-top:0"><img src="c-use.png" alt="스킬을 불러 보고서를 만든 대화"></div>
+    <p class="cap">첫 메시지에서 <code>/hwpx-docs</code>를 불러 두고, 다음 메시지에서 <code>/training-report-writer</code>와 메모를 보냅니다.</p>
+  </div>
+  <div>
+    <div class="shot" style="margin-top:0"><img src="c-preview-crop.png" alt="만들어진 교육훈련 결과 보고서 미리보기"></div>
+    <p class="cap">눈 모양 아이콘으로 미리 본 결과물입니다. 내려받아 한글에서 열고 확인한 뒤 씁니다.</p>
+  </div>
+</div>
+</div>
+
+<div class="note"><b>알아 두면 좋은 점</b> — ① 한 메시지에서는 스킬을 <b>하나만</b> 부를 수 있습니다. 한글 파일을 만드는 내 스킬은 먼저 <code>/hwpx-docs</code>를 불러 둔 다음 메시지에서 부르세요. ② 스킬을 만들거나 고칠 때는 모델을 <b>Claude Sonnet 이상</b>으로 바꾸면 결과가 더 안정적입니다(입력창 오른쪽 모델 선택). ③ 올린 HWPX는 서식이 빠진 글로 읽혀서, 원본의 글꼴·표 모양까지 그대로 옮겨지지는 않습니다. 항목 순서와 기호를 맞춰 새로 만듭니다.</div>
+
+<div class="tip"><b>이런 일이 스킬로 만들기 좋습니다</b> — 매번 같은 양식으로 쓰는 보고서(교육·출장·행사 결과), 정해진 기준으로 하는 검토(공문·메일 점검, 증빙서류 확인), 반복해서 답하는 안내(학과 문의 응답), 같은 방식으로 하는 취합(부서별 제출 자료 정리). <b>“이 설명을 또 쓰고 있네”</b> 싶은 일이 바로 스킬 후보입니다.</div>
+
+<h2><span class="no">03</span>꼭 지켜 주세요</h2>
+<ul class="rules">
+  <li><b>개인정보·민감정보는 넣지 않습니다.</b> 학생·교직원의 이름, 학번, 주민등록번호, 연락처, 성적, 상담 기록이 여기에 해당합니다. 꼭 필요하면 ‘○○○’으로 바꿔 올리세요.</li>
+  <li><b>결과는 확인하고 씁니다.</b> 날짜·금액·조항 번호는 원문과 대조해 주세요. 만든 한글·엑셀 파일은 직접 열어 서식과 쪽수를 확인합니다.</li>
+  <li><b>대외 문서는 사람이 마지막으로 봅니다.</b> 공문다듬이로 다듬은 공문도 결재 전에 담당자가 검토합니다.</li>
+</ul>
+
+<footer>
+  자세한 사용법: 웍스AI 업무 활용 매뉴얼 <b>kadragon.github.io/wrksai-manual</b> · 공식 문서 docs.wrks.ai<br>
+  학내 문의: 정보전산원 강동욱 (043-230-3346) · 화면과 기능은 업데이트에 따라 달라질 수 있습니다.
+</footer>
+</body></html>
