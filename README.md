@@ -1,43 +1,39 @@
-# 웍스AI 사용 안내 (한국교원대학교 교직원용)
+# 웍스AI 직원 에이전트·스킬 안내 (2026-12)
 
-교직원 배포용 단일 페이지 매뉴얼. 정적 HTML 하나 + 스크린샷으로 구성되어 빌드 과정이 없다.
+웍스AI(gov.wrks.ai) 교직원 안내 자료. 직원 에이전트 4종(공문다듬이·메일다듬이·예산길잡이·규정길잡이)과 나만의 에이전트 만들기(회의록 도우미), 스킬 기능, 나만의 스킬 만들기 사례(교육훈련 결과 보고서)를 다룬다.
 
-```
-index.html                 매뉴얼 본문 (CSS 인라인)
-assets/*.png               화면 캡처 11장
-tools/build-artifact.py    이미지를 data URI로 박은 단일 파일 생성 (dist/, git 제외)
-```
+| 파일 | 내용 |
+|------|------|
+| `웍스AI_새기능_안내_청라미.pdf` | 마스코트 청라미를 쓴 친근한 버전 (A4 6쪽) |
+| `웍스AI_직원에이전트_스킬_안내.pdf` | 공문 첨부용 기본 버전 (A4 4쪽) |
+| `외부AI_개인정보_업무자료_보호_안내.pdf` | 외부 AI 이용 수칙 및 ChatGPT·Claude 학습 설정 (A4 1쪽, 원본 `privacy/index.html`) |
+| `웍스AI_새기능_안내_영상.mp4` | 1920×1080, 94초, 효과음만(배경음악 없음) |
+| `공문_초안.txt` | 안내 공문 제목·본문 초안 |
+| `guide/` | 청라미 버전 PDF 원본 HTML과 이미지 |
+| `guide-formal/` | 기본 버전 PDF 원본 HTML과 이미지 |
+| `video/` | Remotion 영상 원본 |
 
-본문 폰트는 Pretendard(jsDelivr CDN), 고정폭은 JetBrains Mono(Google Fonts).
-CDN이 막힌 환경에서는 Noto Sans KR로 자동 대체된다.
+## 다시 만들기
 
-기준: 웍스AI v3.0 · 2026-08-21 화면.
+2026-12-12에 첫 화면, 직원 에이전트, 나만의 에이전트 만들기와 스킬 연결, 공식 스킬 목록을 다시 캡처했다. 청라미 버전 HTML은 `../screens/`의 공통 이미지를 참조한다. 슬래시 메뉴와 교육훈련 보고서 실습은 2026-11-30 캡처다. 회의록 도우미는 저장 전까지 진행했으며 결과 표는 설명용 예시다.
 
-## 로컬 확인
-
-브라우저로 `index.html`을 열면 끝. 서버가 필요하면:
-
-```sh
-python -m http.server 8000
-```
-
-## GitHub Pages 배포
+PDF (Chrome headless):
 
 ```sh
-gh repo create <owner>/<repo> --public --source=. --push
-gh api -X POST repos/<owner>/<repo>/pages -f 'source[branch]=main' -f 'source[path]=/'
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+  --virtual-time-budget=8000 --print-to-pdf=out.pdf "file://$PWD/guide/index.html"
 ```
 
-웹 UI로 할 경우: 저장소 → Settings → Pages → Source `Deploy from a branch` → `main` / `/ (root)`.
-공개 주소는 `https://<owner>.github.io/<repo>/`.
+영상 (Pretendard 폰트가 시스템에 설치돼 있어야 한다):
 
-## 수정
+```sh
+cd video && npm ci && npx remotion render src/index.jsx WrksGuide out/wrks-guide.mp4 --crf=20
+```
 
-- 본문·문구: `index.html`의 `<body>` 부분만 고치면 된다. 디자인 토큰은 `<style>` 상단 `:root`에 모여 있다.
-- 화면 캡처 교체: `assets/`의 같은 파일명으로 덮어쓴다.
-- 화면이 개편되면 상단 `.meta`의 기준 일자와 푸터 문구도 함께 갱신할 것.
-- 메일 첨부나 오프라인 배포가 필요하면 `python tools/build-artifact.py`로 단일 파일을 뽑는다.
+## 출처·주의
 
-## 확인 필요
-
-- "개인 결제 없음"은 기관 계약 전제. 계약 조건과 다르면 해당 문구(헤더 칩, FAQ 2번)를 수정할 것.
+- 청라미·로고: 한국교원대학교 홈페이지 [UI매뉴얼](https://www.knue.ac.kr/www/contents.do?key=389), [마스코트](https://www.knue.ac.kr/www/contents.do?key=1917)에서 받아 배경만 지웠다.
+- 화면 캡처는 웍스AI 실제 화면이다. 개인 대화 목록이 보이는 사이드바는 잘라 냈다.
+- 영상의 `video/public/ans-*.png`는 2026-12-01 직원 에이전트 4종의 실제 답변 캡처다. 첫 화면·슬래시 메뉴는 React로 다시 그렸다.
+- 효과음(`video/public/sfx/`)은 ffmpeg로 합성해 라이선스 제약이 없다.
+- 이 폴더는 GitHub Pages(main) 배포 범위 안에 있다. 커밋·푸시하면 공개된다.
