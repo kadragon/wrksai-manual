@@ -1,0 +1,42 @@
+;FFMETADATA1
+title=웍스AI, 이렇게 써 보세요!
+[CHAPTER]
+TIMEBASE=1/30
+START=0
+END=282
+title=웍스AI 업무 활용 안내
+[CHAPTER]
+TIMEBASE=1/30
+START=282
+END=1510
+title=직원 에이전트 4종
+[CHAPTER]
+TIMEBASE=1/30
+START=1510
+END=2188
+title=회의록 도우미 만들기
+[CHAPTER]
+TIMEBASE=1/30
+START=2188
+END=2770
+title=한글 문서 스킬 연결과 실습
+[CHAPTER]
+TIMEBASE=1/30
+START=2770
+END=3449
+title=공식 스킬 사용법
+[CHAPTER]
+TIMEBASE=1/30
+START=3449
+END=4223
+title=교육훈련 결과 보고서 스킬 만들기
+[CHAPTER]
+TIMEBASE=1/30
+START=4223
+END=4497
+title=업무자료 보호와 결과 확인
+[CHAPTER]
+TIMEBASE=1/30
+START=4497
+END=4687
+title=접속과 문의

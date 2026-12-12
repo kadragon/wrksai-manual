@@ -7,7 +7,7 @@
 | `웍스AI_새기능_안내_청라미.pdf` | 마스코트 청라미를 쓴 친근한 버전 (A4 6쪽) |
 | `웍스AI_직원에이전트_스킬_안내.pdf` | 공문 첨부용 기본 버전 (A4 4쪽) |
 | `외부AI_개인정보_업무자료_보호_안내.pdf` | 외부 AI 이용 수칙 및 ChatGPT·Claude 학습 설정 (A4 1쪽, 원본 `privacy/index.html`) |
-| `웍스AI_새기능_안내_영상.mp4` | 1920×1080, 94초, 효과음만(배경음악 없음) |
+| `웍스AI_새기능_안내_영상.mp4` | 1920×1080, 30fps, 2분 36초, 챕터 8개, 효과음만(배경음악 없음) |
 | `공문_초안.txt` | 안내 공문 제목·본문 초안 |
 | `guide/` | 청라미 버전 PDF 원본 HTML과 이미지 |
 | `guide-formal/` | 기본 버전 PDF 원본 HTML과 이미지 |
@@ -24,16 +24,19 @@ PDF (Chrome headless):
   --virtual-time-budget=8000 --print-to-pdf=out.pdf "file://$PWD/guide/index.html"
 ```
 
-영상 (Pretendard 폰트가 시스템에 설치돼 있어야 한다):
+영상 (Pretendard, FFmpeg 필요):
 
 ```sh
-cd video && npm ci && npx remotion render src/index.jsx WrksGuide out/wrks-guide.mp4 --crf=20
+cd video && npm ci
+npx remotion render src/index.jsx WrksGuide out/render.mp4 --crf=20
+ffmpeg -i out/render.mp4 -i chapters.ffmeta -map 0:v -map 0:a -map_metadata 1 -map_chapters 1 -c copy -movflags +faststart out/wrks-guide.mp4
 ```
 
 ## 출처·주의
 
 - 청라미·로고: 한국교원대학교 홈페이지 [UI매뉴얼](https://www.knue.ac.kr/www/contents.do?key=389), [마스코트](https://www.knue.ac.kr/www/contents.do?key=1917)에서 받아 배경만 지웠다.
 - 화면 캡처는 웍스AI 실제 화면이다. 개인 대화 목록이 보이는 사이드바는 잘라 냈다.
-- 영상의 `video/public/ans-*.png`는 2026-12-01 직원 에이전트 4종의 실제 답변 캡처다. 첫 화면·슬래시 메뉴는 React로 다시 그렸다.
+- 영상의 `video/public/ans-*.png`는 2026-12-01 직원 에이전트 4종의 실제 답변 캡처다. 첫 화면·에이전트 만들기·스킬 연결·공식 스킬 목록은 2026-12-12 화면이다. 슬래시 메뉴는 실제 캡처 위에 가상 메모 입력을 재현했다. 회의록 결과 표는 설명용 예시다.
+- 영상 챕터는 30fps 기준이다. 장면 길이를 바꾸면 `video/chapters.ffmeta`의 시작·종료 프레임도 맞춘다.
 - 효과음(`video/public/sfx/`)은 ffmpeg로 합성해 라이선스 제약이 없다.
 - 이 폴더는 GitHub Pages(main) 배포 범위 안에 있다. 커밋·푸시하면 공개된다.

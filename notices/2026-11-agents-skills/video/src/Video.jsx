@@ -88,7 +88,7 @@ const Scene = ({dur, dark, enter = 'wipe', origin = [960, 540], first, children}
 // ---------- shared UI bits ----------
 const Tag = ({children, dark}) => <div style={{display: 'inline-block', padding: '8px 22px', borderRadius: 99, background: dark ? 'rgba(255,255,255,.16)' : C.sky, color: dark ? '#fff' : C.blue, fontWeight: 700, fontSize: 28}}>{children}</div>;
 const H = ({children, size = 68, color = C.navy, style}) => <div style={{fontSize: size, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.22, color, ...style}}>{children}</div>;
-const Code = ({children, dark}) => <span style={{fontFamily: MONO, background: dark ? 'rgba(255,255,255,.14)' : C.sky, color: dark ? C.peach : C.blue, padding: '2px 12px', borderRadius: 10, fontWeight: 700}}>{children}</span>;
+
 
 // Pointer with eased travel, press-scale and ripple on clicks. keys: [frame, x, y]
 const Cursor = ({keys, clicks = [], show = [0, 9999]}) => {
@@ -144,11 +144,11 @@ const Reveal = ({dur}) => {
   return <Scene dur={dur} enter="circle">
     <div style={{position: 'absolute', left: 150, top: 230, width: 1100}}>
       <In d={8}><Tag>정보전산원 · 교직원 안내</Tag></In>
-      <Rise d={14} style={{marginTop: 24}}><H size={112}>웍스AI에</H></Rise>
-      <Rise d={22}><H size={112}><span style={{color: C.blue}}>새 기능</span>이 생겼어요</H></Rise>
+      <Rise d={14} style={{marginTop: 24}}><H size={112}>웍스AI,</H></Rise>
+      <Rise d={22}><H size={112}><span style={{color: C.blue}}>이렇게 써 보세요!</span></H></Rise>
       <div style={{display: 'flex', gap: 24, marginTop: 48}}>
-        <div style={{...chip(52, -1), padding: '20px 34px', borderRadius: 26, background: C.navy, color: '#fff', fontSize: 40, fontWeight: 800}}>① 직원 에이전트 4종</div>
-        <div style={{...chip(62, 1), padding: '20px 34px', borderRadius: 26, background: '#fff', color: C.navy, fontSize: 40, fontWeight: 800, border: '3px solid ' + C.navy}}>② <span style={{fontFamily: MONO}}>/</span>스킬</div>
+        <div style={{...chip(52, -1), padding: '20px 34px', borderRadius: 26, background: C.navy, color: '#fff', fontSize: 40, fontWeight: 800}}>직원 에이전트 4종</div>
+        <div style={{...chip(62, 1), padding: '20px 34px', borderRadius: 26, background: '#fff', color: C.navy, fontSize: 40, fontWeight: 800, border: '3px solid ' + C.navy}}>나만의 에이전트 · 스킬</div>
       </div>
     </div>
     <Sfx at={52} s="pop.wav" /><Sfx at={62} s="pop.wav" />
@@ -156,65 +156,85 @@ const Reveal = ({dur}) => {
   </Scene>;
 };
 
-// ================= 3. Where (redrawn home screen) =================
-const CARDS = [
-  {e: '📝', t: '공문다듬이', d: '「행정업무의 운영 및 혁신에 관한 규정」, 「행정업무운영실무」…'},
-  {e: '✉️', t: '메일다듬이', d: '대학 업무 이메일을 수신자와 목적에 맞게 다듬어 드립니다…'},
-  {e: '💰', t: '예산길잡이', d: '2026학년도 국립대학회계 예산집행 기본지침, 대학회계 자체지침…'},
-  {e: '⚖️', t: '규정길잡이', d: '한국교원대학교 규정 및 국가법령정보를 기반으로 답합니다…'},
-];
-const WrksHome = ({f, tabOn, chipOn, cardsOn}) => <div style={{position: 'absolute', inset: 0, display: 'flex'}}>
-  <div style={{width: 76, borderRight: '1.5px solid #EEF2F7', background: '#FAFBFD', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, paddingTop: 26}}>
-    {[0, 1, 2, 3].map(k => <div key={k} style={{width: 30, height: 30, borderRadius: 9, background: '#E6ECF4'}} />)}
-  </div>
-  <div style={{flex: 1, padding: '34px 120px 0'}}>
-    <div style={{textAlign: 'center', fontSize: 34, fontWeight: 700, color: C.ink}}>안녕하세요.</div>
-    <div style={{margin: '22px auto 0', width: 980, height: 106, borderRadius: 20, border: '2px solid #DCE3EE', boxShadow: '0 6px 20px rgba(0,0,0,.04)', padding: '20px 24px', fontSize: 22, color: '#9AA4B2', position: 'relative'}}>
-      무엇이든 물어보세요. 요약·번역·초안 작성까지 맡길 수 있어요.
-      <div style={{position: 'absolute', right: 18, bottom: 14, width: 42, height: 42, borderRadius: 12, background: '#E4E8FF'}} />
-    </div>
-    <div style={{textAlign: 'center', fontSize: 18, color: C.muted, marginTop: 12}}>개인정보 등 민감정보는 입력·업로드하지 마세요.</div>
-    <div style={{marginTop: 48, fontSize: 26, fontWeight: 800}}>에이전트를 골라 일을 맡겨주세요.</div>
-    <div style={{display: 'flex', gap: 34, marginTop: 18, fontSize: 22, borderBottom: '1.5px solid #E8EEF6'}}>
-      {['직원 에이전트', '나만의 에이전트', '팀 에이전트'].map((t, k) => <div key={t} style={{paddingBottom: 12, fontWeight: k === 0 && tabOn ? 800 : 500, color: k === 0 && tabOn ? C.ink : C.muted, borderBottom: '3px solid ' + (k === 0 && tabOn ? C.violet : 'transparent')}}>{t}</div>)}
-    </div>
-    <div style={{display: 'flex', gap: 12, marginTop: 18}}>
-      <div style={{padding: '8px 20px', borderRadius: 99, fontSize: 20, fontWeight: 700, background: chipOn ? C.violet : '#fff', color: chipOn ? '#fff' : C.muted, border: '1.5px solid ' + (chipOn ? C.violet : '#DCE3EE')}}>행정</div>
-      <div style={{padding: '8px 20px', borderRadius: 99, fontSize: 20, color: C.muted, border: '1.5px solid #DCE3EE'}}>비활성</div>
-    </div>
-    <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, marginTop: 20}}>
-      {CARDS.map((c, k) => { const p = cardsOn ? sp(f, cardsOn + k * 5, {damping: 14, stiffness: 140}) : 0; const q = Math.max(0, Math.min(1, p));
-        return <div key={c.t} style={{opacity: 0.25 + 0.75 * q, transform: 'translateY(' + (1 - p) * 24 + 'px)', border: '1.5px solid ' + (q > 0.5 ? '#CFD8E6' : '#E8EEF6'), borderRadius: 18, padding: '18px 20px', background: '#fff', boxShadow: q > 0.5 ? '0 10px 26px rgba(7,45,110,.08)' : 'none'}}>
-          <div style={{fontSize: 24, fontWeight: 800}}>{c.e} {c.t}</div>
-          <div style={{fontSize: 18, color: C.muted, marginTop: 8, lineHeight: 1.45}}>{c.d}</div>
-        </div>; })}
-    </div>
-  </div>
-</div>;
-const Where = ({dur}) => {
+// Rectangles use the original screenshot's pixel coordinates.
+const Walk = ({dur, tag, title, file, crop, cues, wide = false, note, children}) => {
   const f = useCurrentFrame();
-  const z = interpolate(f, [100, 150], [0, 1], {...CL, easing: Easing.bezier(0.65, 0, 0.35, 1)});
+  const [x, y, w, h] = crop;
+  const scale = Math.min((wide ? 1660 : 975) / w, (wide ? 520 : 820) / h);
+  const left = (wide ? 960 : 1300) - w * scale / 2;
+  const top = (wide ? 540 : 530) - h * scale / 2;
+  const active = cues.filter(([at]) => f >= at).length - 1;
+  const keys = [[0, w - 45, h - 25]];
+  for (const [at, , bx, by, bw, bh] of cues) {
+    const point = [bx + bw * .85 - x, by + bh * .68 - y];
+    keys.push([at, ...point], [at + 32, ...point]);
+  }
   return <Scene dur={dur}>
-    <div style={{position: 'absolute', left: 120, top: 70}}>
-      <In><Tag>01 직원 에이전트</Tag></In>
-      <Rise d={4} style={{marginTop: 12}}><H size={60}>첫 화면 아래에서 바로 만나요</H></Rise>
+    <div style={{position:'absolute', left:120, top:wide ? 74 : 145, width:wide ? 1680 : 640}}>
+      <In><Tag>{tag}</Tag></In>
+      <Rise d={5} style={{marginTop:22}}><H size={wide ? 62 : 66}>{title}</H></Rise>
     </div>
-    <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: 'scale(' + (1 + z * 0.38) + ')', transformOrigin: '800px 860px'}}>
-      <In d={6} y={60} style={{position: 'absolute', left: 210, top: 210}}>
-        <Window w={1500} h={840}><WrksHome f={f} tabOn={f >= 52} chipOn={f >= 76} cardsOn={f >= 80 ? 82 : 0} /></Window>
-      </In>
-      <Cursor keys={[[20, 1500, 900], [46, 470, 612], [62, 470, 612], [72, 446, 680], [104, 446, 680], [128, 600, 805]]} clicks={[50, 74, 134]} show={[20, 999]} />
+    <In d={6} style={{position:'absolute', left, top, width:w*scale, height:h*scale, background:'#fff', borderRadius:24, boxShadow:'0 24px 64px rgba(7,45,110,.14)', overflow:'hidden'}}>
+      <div style={{position:'absolute', transformOrigin:'0 0', transform:'scale('+scale+')', width:w, height:h}}>
+        <Img src={staticFile(file)} style={{position:'absolute', left:-x, top:-y}} />
+        {children}
+        {cues.map(([at,,bx,by,bw,bh],i) => <div key={at} style={{position:'absolute',left:bx-x,top:by-y,width:bw,height:bh,borderRadius:9,boxShadow:'0 0 0 '+4/scale+'px '+C.blue,background:'rgba(3,81,156,.06)',opacity:active===i ? 1 : 0}} />)}
+      </div>
+      <Cursor keys={keys.map(([at,a,b])=>[at,a*scale,b*scale])} clicks={cues.map(c=>c[0])} show={[15,dur-18]} />
+    </In>
+    <div style={{position:'absolute',left:120,top:wide ? 858 : 404,display:'flex',flexDirection:wide?'row':'column',gap:22,width:wide?1680:625}}>
+      {cues.map(([at,text],i) => <In key={at} d={8+i*5} y={18} style={{flex:wide?1:undefined}}>
+        <div style={{display:'flex',gap:18,alignItems:'center',padding:'20px 24px',borderRadius:22,fontSize:wide?34:36,fontWeight:700,lineHeight:1.35,background:active===i?C.navy:'#fff',color:active===i?'#fff':C.navy}}>
+          <span style={{color:active===i?C.peach:C.blue,fontWeight:900}}>0{i+1}</span>{text}
+        </div>
+      </In>)}
     </div>
+    <div style={{position:'absolute',left:122,bottom:wide?54:112,width:wide?1680:620,fontSize:wide?28:32,lineHeight:1.45,color:C.blue,fontWeight:600}}>{note}</div>
   </Scene>;
 };
+
+const Home = ({dur}) => <Walk dur={dur} wide tag="01 직원 에이전트" title="왼쪽 메뉴에서 에이전트를 찾아요" file="start.png" crop={[0,0,1248,210]}
+  cues={[[32,'에이전트에서 업무 도우미를 골라요',12,30,230,32],[103,'스킬에서 자주 쓰는 업무 요령을 찾아요',12,98,230,32]]}
+  note="gov.wrks.ai/ko  ·  웍스AI 첫 화면  ·  2026. 12. 12." />;
+const Where = ({dur}) => <Walk dur={dur} wide tag="01 직원 에이전트" title="행정 업무에 맞는 카드를 누르세요" file="05-agents.png" crop={[0,0,913,405]}
+  cues={[[28,'직원 에이전트',12,43,89,36],[77,'행정',7,90,50,33],[124,'공문다듬이 선택',10,140,291,118]]}
+  note="자주 쓰는 에이전트는 카드 오른쪽 위의 별표를 눌러 즐겨찾기에 담아 두세요." />;
+const Mine = ({dur}) => <Walk dur={dur} tag="02 나만의 에이전트" title={<>회의록 도우미를<br/>만들어 볼까요?</>} file="mine.png" crop={[0,0,355,177]}
+  cues={[[32,'나만의 에이전트 탭 선택',102,6,112,36],[102,'＋ 에이전트 만들기',9,62,291,104]]}
+  note="회의 메모를 보낼 때마다 결정 사항과 할 일을 정리해 주는 도우미예요." />;
+const Setup = ({dur}) => <Walk dur={dur} tag="02 나만의 에이전트" title={<>모델을 고르고<br/>이름을 붙여요</>} file="filled.png" crop={[0,0,600,382]}
+  cues={[[35,'유형은 대화형으로 두세요',24,119,70,39],[95,'모델은 Auto를 선택해요',24,219,260,40],[155,'이름에 ‘회의록 도우미’를 적어요',24,324,552,40]]}
+  note="아이콘과 설명은 건너뛰어도 돼요." />;
+const Prompt = ({dur}) => <Walk dur={dur} tag="02 나만의 에이전트" title={<>프롬프트에<br/>맡길 일을 적어요</>} file="filled.png" crop={[0,661,600,252]}
+  cues={[[36,'결정 사항을 먼저 요약해 줘.',22,679,88,28],[108,'할 일은 담당자와 기한을 함께 표로 정리해 줘.',24,767,552,106],[202,'메모에 없는 정보는 ‘미정’으로 표시해 줘.',24,767,552,106]]}
+  note="한글 파일도 받으려면 만들기를 누르기 전에 아래로 스크롤하세요." />;
+const LinkSkill = ({dur}) => <Walk dur={dur} tag="02 나만의 에이전트" title={<>한글 문서 스킬을<br/>연결해요</>} file="link.png" crop={[0,0,600,648]}
+  cues={[[32,'웍스 공식 스킬에서 hwpx 검색',24,104,552,36],[101,'hwpx-docs 카드 선택',24,192,272,118],[165,'코드 실행 체크 표시 확인',24,379,272,48],[228,'오른쪽 아래 만들기 선택',514,592,62,36]]}
+  note="만든 뒤에는 나만의 에이전트에서 회의록 도우미를 열어 보세요." />;
+const TryMemo = ({dur}) => <Scene dur={dur} dark>
+  <div style={{position:'absolute',left:145,top:118,width:1630}}>
+    <Tag dark>02 회의록 도우미 · 가상 실습 예시</Tag>
+    <Rise d={4} style={{marginTop:22}}><H size={66} color="white">메모에 없는 내용은 ‘미정’으로 남았나요?</H></Rise>
+    <In d={15} style={{marginTop:40,padding:'28px 42px',borderRadius:24,background:'#ffffff19',fontSize:39,lineHeight:1.55}}>
+      신입생 설명회는 3월 5일에 열기로 함. 학생지원팀은 2월 20일까지 안내문 작성.<br/>
+      강의실 예약도 필요. <b style={{color:C.peach}}>회의록을 한글 파일로 만들어 줘.</b>
+    </In>
+    <In d={80} style={{marginTop:34,padding:'32px 48px',background:'white',borderRadius:30,color:C.navy}}>
+      <H size={43}>결정 사항　 신입생 설명회를 3월 5일에 열어요.</H>
+      {[['할 일','담당자','기한'],['안내문 작성','학생지원팀','2월 20일'],['강의실 예약','미정','미정']].map((row,i)=>
+        <In key={i} d={90+i*16} style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',fontSize:36,fontWeight:700,marginTop:14,padding:'15px 26px',borderRadius:12,background:i===0?C.sky:i===2?C.peachSoft:'#fff'}}>{row.map((v,k)=><span key={k}>{v}</span>)}</In>)}
+    </In>
+    <Sfx at={80} s="pop.wav" />
+  </div>
+</Scene>;
 
 // ================= 4. Agents (real answers) =================
 const S_IMG = 1000 / 792; // image CSS px -> window px
 const AG = [
   {name: '공문다듬이', does: '공문을 공문서 작성 기준에 맞게 다듬어 줘요', q: '이 공문의 제목과 표현이 적절한지 검토해줘', chips: ['행정업무 운영·혁신 규정', '행정업무운영실무', '공공언어 바로 쓰기'], img: 'ans-gongmun.png', h: 820, scroll: 150, hl: [[272, 404, 96, '수정 요약'], [404, 434, 122, '제목 제안']]},
   {name: '메일다듬이', does: '받는 사람과 목적에 맞게 다듬고, 빠진 정보를 짚어 줘요', q: '외부 기관에 보내는 메일인데 공식적으로 다듬어줘', chips: ['제목·어조 정리', '요청사항 명확화', '빠진 정보 확인'], img: 'ans-mail.png', h: 809, scroll: 160, hl: [[200, 230, 96, '구체적인 제목'], [456, 586, 122, '고친 이유']]},
-  {name: '예산길잡이', does: '예산 집행 기준을 지침과 법령 근거로 알려 줘요', q: '관서업무추진비는 꼭 법인카드로 결제해야 하나요?', chips: ['예산집행 기본지침', '대학회계 자체지침', '자료 기준 2026. 9. 14.'], img: 'ans-budget.png', h: 578, scroll: 0, hl: [[106, 140, 96, '결론부터'], [146, 240, 122, '지침 근거']]},
-  {name: '규정길잡이', does: '학내 규정을 조항 근거와 함께 알려 줘요', q: '일반휴학은 최대 몇 학기까지 할 수 있나요?', chips: ['한국교원대학교 규정', '국가법령정보', '규정 기준 2026. 8. 31.'], img: 'ans-rule.png', h: 763, scroll: 0, hl: [[106, 160, 96, '결론부터'], [162, 296, 122, '근거 조문']]},
+  {name: '예산길잡이', does: '지침과 법령을 근거로 예산 집행 기준을 알려 줘요', q: '관서업무추진비는 꼭 법인카드로 결제해야 하나요?', chips: ['예산집행 기본지침', '대학회계 자체지침', '자료 기준 2026. 9. 14.'], img: 'ans-budget.png', h: 578, scroll: 0, hl: [[106, 140, 96, '결론부터'], [146, 240, 122, '지침 근거']]},
+  {name: '규정길잡이', does: '학내 규정에서 해당 조항을 찾아 설명해 줘요', q: '일반휴학은 최대 몇 학기까지 할 수 있나요?', chips: ['한국교원대학교 규정', '국가법령정보', '규정 기준 2026. 8. 31.'], img: 'ans-rule.png', h: 763, scroll: 0, hl: [[106, 160, 96, '결론부터'], [162, 296, 122, '근거 조문']]},
 ];
 const AGENT_LEN = 186;
 const Highlight = ({y0, y1, d, label, scroll}) => {
@@ -241,7 +261,7 @@ const AgentPanel = ({a}) => {
       <In d={22}><div style={{fontSize: 26, color: C.muted, marginTop: 46, marginBottom: 12}}>이렇게 물어보세요</div></In>
       <In d={24}><div style={{display: 'inline-block', background: C.blue, color: '#fff', fontSize: 36, lineHeight: 1.45, padding: '22px 30px', borderRadius: '34px 34px 34px 8px', fontWeight: 600}}><Typing text={a.q} d={28} cps={20} /></div></In>
       <div style={{display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 40}}>
-        {a.chips.map((c, k) => <In key={c} d={96 + k * 5} y={20} s={0.8}><div style={{padding: '10px 20px', borderRadius: 99, background: '#fff', border: '2px solid ' + C.line, fontSize: 24, fontWeight: 700, color: C.blue}}>{k === 0 ? '근거 · ' : ''}{c}</div></In>)}
+        {a.chips.map((c, k) => <In key={c} d={96 + k * 5} y={20} s={0.8}><div style={{padding: '10px 20px', borderRadius: 99, background: '#fff', border: '2px solid ' + C.line, fontSize: 24, fontWeight: 700, color: C.blue}}>{k === 0 && a.name !== '메일다듬이' ? '근거 · ' : ''}{c}</div></In>)}
       </div>
     </div>
     <In d={16} x={180} y={0} blur={12} style={{position: 'absolute', left: 820, top: 150}}>
@@ -294,93 +314,29 @@ const SkillWhat = ({dur}) => {
   return <Scene dur={dur} dark enter="circle" origin={[960, 540]}>
     <div style={{position: 'absolute', left: 800 + m * 700, top: 140 + m * 60, opacity: 1 - m, fontFamily: MONO, fontWeight: 800, color: C.peach, fontSize: 620 - m * 300, lineHeight: 1, transform: 'rotate(' + (1 - big) * -40 + 'deg) scale(' + Math.max(0, big) + ')', textShadow: '0 0 60px rgba(255,189,166,.35)'}}>/</div>
     <div style={{position: 'absolute', left: 140, top: 150, width: 1150, opacity: interpolate(f, [52, 62], [0, 1], CL)}}>
-      <In d={52}><Tag dark>02 새 기능 · 스킬</Tag></In>
+      <In d={52}><Tag dark>03 스킬</Tag></In>
       <Rise d={58} style={{marginTop: 22}}><H size={92} color="#fff">자주 하는 일,</H></Rise>
       <Rise d={66}><H size={92} color="#fff">이제 <span style={{color: C.peach}}>/명령어</span> 하나로</H></Rise>
-      <In d={80}><div style={{fontSize: 38, marginTop: 30, opacity: .95, lineHeight: 1.5}}>스킬은 업무 요령을 AI에게 미리 알려 둔 <b>업무 메모장</b>이에요.<br />부를 때마다 같은 방식으로 처리해 줘요.</div></In>
+      <In d={80}><div style={{fontSize: 38, marginTop: 30, opacity: .95, lineHeight: 1.5}}>스킬은 AI가 따라 할 <b>업무 요령과 양식</b>을 담은 설명서예요.<br />부를 때마다 같은 방식으로 처리해 줘요.</div></In>
     </div>
     <In d={70} y={200} blur={0} cfg={{damping: 11, stiffness: 110}} style={{position: 'absolute', right: 140, bottom: 120}}><Bob><Img src={staticFile('m-basic.png')} style={{width: 420}} /></Bob></In>
   </Scene>;
 };
 
-// ================= 7. Slash demo (redrawn input + menu) =================
-const MENU = [['/hwpx-docs', '보고서·기안문을 한글 파일로'], ['/gaejosik', '줄글을 보고서 개조식으로'], ['/docx-report', '결재란 갖춘 워드 보고서'], ['/pptx-deck', '보고·교육 발표자료'], ['/xlsx-sheet', '수식·인쇄까지 맞춘 엑셀'], ['/xlsx-merge', '여러 엑셀을 한 표로']];
-const Slash = ({dur}) => {
-  const f = useCurrentFrame();
-  const T_SLASH = 22, T_MENU = 26, T_HWP = 62, T_FILTER = 82, T_PICK = 112, T_REST = 128, T_SEND = 196, T_FILE = 204;
-  const rest = ' 회의 결과 보고서 만들어줘';
-  const step = f < T_PICK ? (f < T_HWP ? 0 : 1) : (f < T_SEND ? 2 : 3);
-  const picked = f >= T_PICK + 2;
-  const menuOpen = f >= T_MENU && f < T_PICK + 6;
-  const hwpN = Math.min(3, typedCount(f, T_HWP, 10));
-  return <Scene dur={dur}>
-    <div style={{position: 'absolute', left: 120, top: 70}}>
-      <In><Tag>스킬 부르는 법</Tag></In>
-      <div style={{display: 'flex', gap: 16, marginTop: 22}}>
-        {['① / 입력', '② 골라서', '③ 할 일 적고 보내기'].map((t, k) => <div key={k} style={{padding: '12px 26px', borderRadius: 99, fontSize: 32, fontWeight: 800, transition: 'none', background: step >= k + (k === 2 ? 0 : 0) && step === k || (k === 2 && step === 3) ? C.blue : '#fff', color: (step === k || (k === 2 && step === 3)) ? '#fff' : C.muted, border: '2px solid ' + ((step === k || (k === 2 && step === 3)) ? C.blue : C.line)}}>{t}</div>)}
+const Slash = ({dur}) => <Walk dur={dur} wide tag="03 기본 대화창에서 스킬 쓰기" title="입력창에 /hwp를 입력해 보세요" file="06-slash.png" crop={[0,0,916,314]}
+  cues={[[32,'/hwp 입력',22,166,62,38],[104,'/hwpx-docs 선택',28,55,319,71],[201,'할 일을 적고 보내기',850,216,49,49]]}
+  note="입력 예시  ·  실제 회의 자료 대신 가상 메모로 연습하세요.">
+  <Sequence from={120} layout="none">
+    <div style={{position:'absolute',left:12,top:0,width:836,height:204,background:'white',borderBottom:'1px solid '+C.line}}>
+      <div style={{position:'absolute',left:0,right:0,bottom:0,padding:14,borderTop:'1px solid '+C.line,fontSize:17,color:C.ink}}>
+        <b style={{color:C.blue}}>/hwpx-docs</b> <Typing text="설명회는 3월 5일에 열기로 함. 이 메모를 한글 보고서로 만들어 줘." cps={21} sound={false} caret={false}/>
       </div>
     </div>
-    <In d={4} y={50} style={{position: 'absolute', left: 260, top: 300}}>
-      <div style={{width: 1400, minHeight: 130, borderRadius: 28, background: '#fff', border: '3px solid ' + (f > T_SLASH ? C.violet : '#DCE3EE'), boxShadow: '0 24px 60px rgba(7,45,110,.14)', padding: '34px 40px', fontSize: 46, display: 'flex', alignItems: 'center', gap: 8}}>
-        {f < T_SLASH ? <span style={{color: '#A5AEBB', fontSize: 38}}>무엇이든 물어보세요.</span> : null}
-        {f >= T_SLASH && !picked ? <span style={{fontFamily: MONO, fontWeight: 700, color: C.violet}}>{'/' + 'hwp'.slice(0, hwpN)}<span style={{opacity: Math.floor(f / 8) % 2 ? 0 : 1, color: C.ink}}>|</span></span> : null}
-        {picked ? <In d={T_PICK + 2} y={0} s={0.6} blur={4}><span style={{fontFamily: MONO, fontWeight: 700, background: '#ECEBFF', color: C.violet, padding: '6px 18px', borderRadius: 14}}>/hwpx-docs</span></In> : null}
-        {picked ? <span style={{color: C.ink}}><Typing text={rest} d={T_REST} cps={16} /></span> : null}
-        <div style={{marginLeft: 'auto', width: 70, height: 70, borderRadius: 20, background: f >= T_SEND ? C.violet : '#E4E8FF', color: '#fff', fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'scale(' + (f >= T_SEND && f < T_SEND + 5 ? 0.88 : 1) + ')'}}>↑</div>
-      </div>
-      {menuOpen ? <div style={{width: 820, marginTop: 14, borderRadius: 24, background: '#fff', border: '2px solid #DCE3EE', boxShadow: '0 24px 60px rgba(7,45,110,.16)', padding: 12, overflow: 'hidden'}}>
-        <div style={{fontSize: 22, color: C.muted, padding: '8px 18px'}}>스킬</div>
-        {MENU.map(([c, d], k) => {
-          const p = sp(f, T_MENU + k * 3, {damping: 16, stiffness: 160});
-          const keep = c.startsWith('/' + 'hwp'.slice(0, hwpN)) || hwpN === 0;
-          const g = keep ? 1 : 1 - smooth(f, T_FILTER);
-          const sel = keep && hwpN === 3;
-          return <div key={c} style={{height: 78 * g, opacity: Math.min(1, p) * g, transform: 'translateY(' + (1 - p) * -20 + 'px)', overflow: 'hidden', display: 'flex', alignItems: 'center', gap: 20, padding: '0 18px', borderRadius: 16, background: sel ? '#F1F0FF' : 'transparent'}}>
-            <span style={{fontFamily: MONO, fontWeight: 700, fontSize: 30, color: C.violet}}>{c}</span><span style={{fontSize: 26, color: C.muted}}>{d}</span>
-            {k === 0 ? <span style={{marginLeft: 'auto', fontSize: 18, padding: '4px 12px', borderRadius: 8, background: '#ECEBFF', color: C.violet, fontWeight: 700}}>웍스 공식</span> : null}
-          </div>;
-        })}
-      </div> : null}
-    </In>
-    <Sfx at={T_SLASH} s="tick.wav" v={0.4} />
-    {[0, 1, 2].map(k => <Sfx key={k} at={T_HWP + (k + 1) * 3} s="tick.wav" v={0.3} />)}
-    {f >= T_FILE ? <In d={T_FILE} y={-80} s={0.9} cfg={{damping: 12, stiffness: 140}} style={{position: 'absolute', left: 260, top: 500}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 26, width: 760, padding: '26px 32px', borderRadius: 26, background: '#fff', border: '2px solid ' + C.line, boxShadow: '0 20px 50px rgba(7,45,110,.14)'}}>
-        <div style={{width: 84, height: 100, borderRadius: 12, background: C.blue, color: '#fff', fontWeight: 800, fontSize: 24, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 12}}>HWPX</div>
-        <div><div style={{fontSize: 34, fontWeight: 800}}>회의 결과 보고서.hwpx</div><div style={{fontSize: 24, color: C.muted, marginTop: 6}}>한글 파일을 만들었어요 · 내려받아 열어 보세요</div></div>
-      </div>
-      <Sfx at={T_FILE + 4} s="pop.wav" v={0.45} />
-    </In> : null}
-    <In d={228} y={30} style={{position: 'absolute', left: 260, bottom: 70}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 20, background: C.peachSoft, border: '3px solid #F7C9B6', borderRadius: 28, padding: '18px 30px', fontSize: 32}}>
-        <Img src={staticFile('f-panic.png')} style={{width: 84}} /><span>스킬은 <b>첫 화면 기본 대화창</b>에서! 직원 에이전트에서는 실행되지 않아요.</span>
-      </div>
-    </In>
-    <Cursor keys={[[90, 1500, 900], [108, 560, 470], [116, 560, 470], [180, 1500, 520], [192, 1595, 370]]} clicks={[T_PICK, T_SEND]} show={[90, 225]} />
-  </Scene>;
-};
-
-// ================= 8. Official skills =================
-const SKILLS = [['/hwpx-docs', '한글 문서'], ['/gaejosik', '개조식 정리'], ['/docx-report', '워드 보고서'], ['/pptx-deck', '발표자료'], ['/xlsx-sheet', '엑셀 양식'], ['/xlsx-merge', '엑셀 취합'], ['/xlsx-compare', '엑셀 대조'], ['/xlsx-survey', '설문 집계'], ['/minwon-reply', '민원 회신'], ['/weekly-merge', '주간보고 취합']];
-const Official = ({dur}) => {
-  const f = useCurrentFrame();
-  const n = Math.round(interpolate(f, [10, 46], [0, 16], {...CL, easing: Easing.out(Easing.cubic)}));
-  return <Scene dur={dur}>
-    <div style={{position: 'absolute', left: 120, top: 90, display: 'flex', alignItems: 'flex-end', gap: 30}}>
-      <div style={{fontSize: 220, fontWeight: 900, color: C.blue, lineHeight: 0.9, fontVariantNumeric: 'tabular-nums', width: 300, textAlign: 'right'}}>{n}</div>
-      <div style={{paddingBottom: 18}}><In d={6}><Tag>웍스 공식 스킬</Tag></In><Rise d={10} style={{marginTop: 10}}><H size={64}>종을 바로 쓸 수 있어요</H></Rise></div>
-    </div>
-    <div style={{position: 'absolute', left: 120, top: 400, width: 1680, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 24, perspective: 1200}}>
-      {SKILLS.map(([c, d], k) => { const p = sp(f, 30 + k * 4, {damping: 14, stiffness: 140}); const q = Math.max(0, Math.min(1, p));
-        return <div key={c} style={{opacity: q, transform: 'rotateX(' + (1 - p) * 80 + 'deg)', transformOrigin: '50% 0%', background: '#fff', borderRadius: 26, padding: '28px 24px', boxShadow: '0 12px 36px rgba(7,45,110,.10)', border: '2px solid #E3EAF4'}}>
-          <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 28, color: C.violet}}>{c}</div>
-          <div style={{fontSize: 32, fontWeight: 800, marginTop: 10}}>{d}</div>
-        </div>; })}
-    </div>
-    {[0, 2, 4, 6, 8].map(k => <Sfx key={k} at={30 + k * 4} s="tick.wav" v={0.3} />)}
-    <In d={84} style={{position: 'absolute', left: 120, bottom: 120, fontSize: 32, color: C.muted}}>그 밖에 PPT 프로·엑셀 분석·견적서 등 — 왼쪽 메뉴 <b style={{color: C.navy}}>스킬</b>에서 전체 목록을 볼 수 있어요.</In>
-  </Scene>;
-};
+  </Sequence>
+</Walk>;
+const Official = ({dur}) => <Walk dur={dur} wide tag="03 웍스 공식 스킬 16종 · 2026. 12. 12." title="왼쪽 메뉴에서 스킬을 눌러도 돼요" file="04-skill-list.png" crop={[0,0,1146,236]}
+  cues={[[28,'웍스 공식 스킬',351,11,143,42],[91,'필요한 스킬 찾기',391,74,363,148],[161,'대화에서 쓰기',638,174,109,30]]}
+  note="한글 문서, 엑셀 취합, 민원 답변, 발표 자료 만들기 등 업무에 맞게 골라 보세요." />;
 
 // ================= 9. Make your own =================
 const MakeIntro = ({dur}) => {
@@ -388,7 +344,7 @@ const MakeIntro = ({dur}) => {
   const strike = interpolate(f, [44, 58], [0, 1], {...CL, easing: Easing.out(Easing.cubic)});
   return <Scene dur={dur} dark enter="circle" origin={[1920, 0]}>
     <div style={{position: 'absolute', left: 140, top: 280, width: 1200}}>
-      <In><Tag dark>03 나만의 스킬</Tag></In>
+      <In><Tag dark>04 나만의 스킬</Tag></In>
       <div style={{position: 'relative', display: 'inline-block', marginTop: 26}}>
         <H size={88} color="#fff"><Typing text="“이 설명, 또 쓰고 있네?”" d={6} cps={22} caret={false} /></H>
         <div style={{position: 'absolute', left: 0, top: '52%', height: 8, borderRadius: 4, background: C.peach, width: (strike * 100) + '%'}} />
@@ -399,16 +355,14 @@ const MakeIntro = ({dur}) => {
   </Scene>;
 };
 const STEPS = [
-  {t: '할 일 적고, 예전 보고서 올리기', d: '스킬 → 대화로 만들기에서 할 일을 평소 말투로 적고, 예전에 쓴 보고서(HWPX)를 올려요.', img: '10-create-filled.png', w: 860, zoom: [0.5, 0.3]},
-  {t: 'AI가 묻는 말에 답하기', d: 'AI가 스킬 초안을 보여 주고, 정할 것을 선택지로 물어봐요.', img: 'c-choice.png', w: 960, zoom: [0.4, 0.5]},
-  {t: '“등록해줘” 하면 완성', d: '내 스킬에 /training-report-writer가 생겨요. 아쉬우면 /skill-creator로 고쳐요.', img: 'c-registered.png', w: 900, zoom: [0.3, 0.4]},
-  {t: '이제 메모만 주면 한글 파일이 뚝딱', d: '먼저 /hwpx-docs를 불러 두고, 다음 메시지에서 내 스킬과 메모를 보내요.', img: 'c-preview-crop.png', w: 860, zoom: [0.5, 0.2], pan: 300},
+  {t: '할 일과 보고서 양식 올리기', d: '스킬 → 대화로 만들기에서 할 일을 평소 말투로 적고, 개인정보를 뺀 보고서 양식(HWPX)을 올려요.', img: '10-create-filled.png'},
+  {t: 'AI가 묻는 말에 답하기', d: 'AI가 초안을 보여 주고 몇 가지를 물어봐요. 보기에서 고르거나 직접 답을 적으세요.', img: 'c-choice.png'},
+  {t: '“등록해줘” 하면 완성', d: '내 스킬에 /training-report-writer가 생겨요. 아쉬우면 /skill-creator로 고쳐요.', img: 'c-registered.png'},
+  {t: '한글 파일 열어 보기', d: '먼저 /hwpx-docs를 불러요. 다음 메시지에 내 스킬과 메모를 보내고 한글 파일을 열어 보세요.', img: 'c-preview-crop.png'},
 ];
-const STEP_LEN = 114;
+const STEP_LEN = 162;
 const StepPanel = ({s, i}) => {
   const f = useCurrentFrame();
-  const kb = interpolate(f, [10, STEP_LEN], [1, 1.1], CL);
-  const pan = s.pan ? interpolate(f, [30, STEP_LEN - 10], [0, -s.pan], {...CL, easing: Easing.bezier(0.65, 0, 0.35, 1)}) : 0;
   const out = interpolate(f, [STEP_LEN - 12, STEP_LEN], [0, 1], {...CL, easing: Easing.in(Easing.cubic)});
   const inn = smooth(f, 0);
   return <AbsoluteFill style={{transform: 'translateX(' + ((1 - inn) * 200 - out * 240) + 'px)', opacity: Math.min(1, inn * 1.5) * (1 - out), filter: 'blur(' + out * 8 + 'px)'}}>
@@ -419,8 +373,8 @@ const StepPanel = ({s, i}) => {
     </div>
     <In d={8} x={160} y={0} style={{position: 'absolute', left: 880, top: 220}}>
       <Window w={920} h={760} url="gov.wrks.ai/ko/skills">
-        <div style={{position: 'absolute', inset: 0, display: 'flex', justifyContent: 'center', alignItems: s.pan ? 'flex-start' : 'center', background: '#F7F9FC'}}>
-          <Img src={staticFile(s.img)} style={{width: s.w, transform: 'translateY(' + pan + 'px) scale(' + kb + ')', transformOrigin: (s.zoom[0] * 100) + '% ' + (s.zoom[1] * 100) + '%', borderRadius: 10, boxShadow: '0 8px 24px rgba(7,45,110,.10)'}} />
+        <div style={{position: 'absolute', inset: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', background: '#F7F9FC'}}>
+          <Img src={staticFile(s.img)} style={{width: 870, height: 658, objectFit: 'contain', background: '#fff', borderRadius: 10, boxShadow: '0 8px 24px rgba(7,45,110,.10)'}} />
         </div>
       </Window>
     </In>
@@ -442,10 +396,10 @@ const MakeSteps = ({dur}) => {
 // ================= 10. Rules =================
 const Rules = ({dur}) => <Scene dur={dur}>
   <div style={{position: 'absolute', left: 140, top: 110, width: 1180}}>
-    <In><Tag>04 꼭 지켜 주세요</Tag></In>
+    <In><Tag>05 꼭 지켜 주세요</Tag></In>
     <Rise d={4} style={{marginTop: 14}}><H size={64}>이것만은 약속해요</H></Rise>
     <div style={{marginTop: 40, display: 'flex', flexDirection: 'column', gap: 24}}>
-      {[['개인정보·민감정보는 넣지 않아요', '이름·학번·주민번호·연락처·성적·상담 기록은 ○○○으로'], ['결과는 꼭 확인하고 써요', '날짜·금액·조항 번호는 원문과 대조'], ['밖으로 나가는 문서는 사람이 마지막으로 봐요', '결재 전 담당자 검토']].map(([t, d], k) =>
+      {[['개인정보·민감정보는 넣지 않아요', '이름·학번·연락처·성적·상담 기록은 빼 주세요'], ['결과는 꼭 확인하고 써요', '날짜·금액·조항 번호는 원문과 대조'], ['외부에 보낼 문서는 담당자가 확인해요', '공문도 결재 전에 꼭 읽어 보세요']].map(([t, d], k) =>
         <Stamp key={k} d={16 + k * 22} rot={0}><div style={{background: '#fff', borderRadius: 28, padding: '24px 34px', boxShadow: '0 10px 30px rgba(7,45,110,.08)', display: 'flex', gap: 24, alignItems: 'center', border: '2px solid ' + C.line}}>
           <div style={{width: 58, height: 58, borderRadius: '50%', background: C.blue, color: '#fff', fontSize: 34, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none'}}>✓</div>
           <div><div style={{fontSize: 40, fontWeight: 800, color: C.navy}}>{t}</div><div style={{fontSize: 28, color: C.muted, marginTop: 4}}>{d}</div></div>
@@ -454,7 +408,7 @@ const Rules = ({dur}) => <Scene dur={dur}>
     <In d={100} style={{marginTop: 40}}>
       <div style={{fontSize: 26, fontWeight: 800, color: C.blue, marginBottom: 10}}>알아 두면 좋아요</div>
       <div style={{display: 'flex', gap: 14, flexWrap: 'wrap'}}>
-        {['한 메시지에는 스킬 하나만', '스킬 만들 땐 Claude Sonnet 이상', '만든 한글 파일은 직접 열어 확인'].map((t, k) => <In key={t} d={106 + k * 8} x={40} y={0}><div style={{padding: '12px 22px', borderRadius: 99, background: C.green, fontSize: 28, fontWeight: 700}}>{t}</div></In>)}
+        {['한 메시지에는 스킬 하나만', '등록 후 새 대화에서 시험하기', '만든 한글 파일은 직접 열어 확인'].map((t, k) => <In key={t} d={106 + k * 8} x={40} y={0}><div style={{padding: '12px 22px', borderRadius: 99, background: C.green, fontSize: 28, fontWeight: 700}}>{t}</div></In>)}
       </div>
     </In>
   </div>
@@ -480,8 +434,10 @@ const Outro = ({dur}) => {
 
 // ================= timeline =================
 const PLAN = [
-  [Hook, 140], [Reveal, 170], [Where, 180], [Agents, AGENT_LEN * 4 + 4], [Tip, 120], [SkillWhat, 180],
-  [Slash, 300], [Official, 170], [MakeIntro, 110], [MakeSteps, STEP_LEN * 4 + 4], [Rules, 240], [Outro, 160],
+  [Hook, 140], [Reveal, 170], [Home, 200], [Where, 196], [Agents, AGENT_LEN * 4 + 4], [Tip, 140],
+  [Mine, 185], [Setup, 236], [Prompt, 299], [LinkSkill, 310], [TryMemo, 300],
+  [SkillWhat, 215],
+  [Slash, 266], [Official, 240], [MakeIntro, 150], [MakeSteps, STEP_LEN * 4 + 4], [Rules, 288], [Outro, 190],
 ];
 let acc = 0;
 const TL = PLAN.map(([Comp, d], i) => { const from = i === 0 ? 0 : acc - OVER; acc = from + d; return {Comp, d, from}; });
